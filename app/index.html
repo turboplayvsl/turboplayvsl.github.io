@@ -184,16 +184,19 @@ pre{background:#0a0b0e;border:1px solid var(--linha);border-radius:12px;padding:
 .previa{margin-top:10px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:420px;display:none}.previa video{width:100%;height:100%;object-fit:cover}
 .adm td{font-size:13px}
 .menu a.sair{margin-top:6px}
+
+.tela-quiz{display:grid;grid-template-columns:190px 1fr 120px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.tq-barra{background:#1a1d26;border-radius:6px;height:22px;overflow:hidden}.tq-barra i{display:block;height:100%;background:var(--lar)}
+@media(max-width:700px){.tela-quiz{grid-template-columns:1fr 90px}.tela-quiz .tq-barra{grid-column:1/-1;grid-row:2}}
 </style></head><body>
 <div id="raiz"><p class="vazio" style="padding-top:40vh">Carregando…</p></div>
-<div class="festa" id="festa"></div><div class="toast" id="toast"></div>
+<div class="festa" id="festa"></div><div class="toast" id="toast"></div><div id="tip"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script>
 /* ===== TurboPlay SaaS: login, planos, plaquinha, vídeos ===== */
 var sb = window.supabase.createClient(TP_SUPABASE.url, TP_SUPABASE.chavePublica);
 var $ = function (s) { return document.querySelector(s); };
-var CONTA = null, PLANOS = [], VIDEOS = [], MET = null, dias = 7, iniciou = false, recuperando = false;
+var CONTA = null, PLANOS = [], VIDEOS = [], PAINEL = null, dias = 0, iniciou = false, recuperando = false;
 var PLAYER_URL = 'https://turboplayvsl.github.io/app/tp-player.js';
 var NIVEIS = [
   { n: 'Iniciado', meta: 10000, metal: 'Prata', img: '01_10mil_iniciado_prata' },
@@ -286,10 +289,10 @@ function carrega() {
     sb.rpc('tp_minha_conta'),
     sb.from('planos').select('*').order('ordem'),
     sb.from('videos').select('*').order('criado_em', { ascending: false }),
-    sb.rpc('tp_metricas', { dias: dias })
+    sb.rpc('tp_painel', { p_dias: dias, p_video: null })
   ]).then(function (r) {
     r.forEach(function (x) { if (x.error) throw x.error; });
-    CONTA = r[0].data; PLANOS = r[1].data || []; VIDEOS = r[2].data || []; MET = r[3].data || { videos: [] };
+    CONTA = r[0].data; PLANOS = r[1].data || []; VIDEOS = r[2].data || []; PAINEL = r[3].data || { videos: [], total: {} };
   });
 }
 function perfil() { return (CONTA && CONTA.perfil) || {}; }
@@ -297,7 +300,7 @@ function pago() { return perfil().assinatura === 'ativa'; }
 function emTeste() { return perfil().assinatura === 'teste' && CONTA.dias_teste > 0; }
 function bloqueado() { return !pago() && !emTeste(); }
 function admin() { return perfil().papel === 'admin'; }
-function metDe(v) { return (MET.videos || []).find(function (m) { return m.versao === v; }) || {}; }
+function metDe(v) { return (PAINEL.videos || []).find(function (m) { return m.video === v; }) || {}; }
 
 function abreApp() {
   if (iniciou) return vai(); iniciou = true;
@@ -305,6 +308,7 @@ function abreApp() {
     '<a class="marca" href="#/videos"><img src="../marca/turboplay_simbolo.svg" alt="" width="42" height="42"><div><b>TurboPlay</b><small>VSL</small></div></a>' +
     '<nav class="menu" id="menu">' +
     '<a href="#/videos" data-r="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2v8l-4-2"/></svg>Meus vídeos</a>' +
+    '<a href="#/geral" data-r="geral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Visão geral</a>' +
     '<a href="#/novo" data-r="novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Novo vídeo</a>' +
     '<a href="#/premiacoes" data-r="premiacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3a3 3 0 01-3 4M7 6H4a3 3 0 003 4"/></svg>Premiações</a>' +
     '<a href="#/planos" data-r="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Planos</a>' +
@@ -317,7 +321,7 @@ function abreApp() {
   carrega().then(function () { topo(); vai(); parabens(); }).catch(function (e) { $('#tela').innerHTML = '<div class="cartao"><h3>Não deu para carregar</h3><p>' + esc(traduz(e.message)) + '</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>'; });
 }
 function topo() {
-  var p = perfil(), v = CONTA.plays_validos || 0;
+  var p = perfil(), v = playsPlaca();
   $('#ini').textContent = (p.nome || p.email || '?').trim().charAt(0).toUpperCase();
   $('#mAdmin').style.display = admin() ? '' : 'none';
   var ch = $('#chip');
@@ -325,7 +329,7 @@ function topo() {
   else if (emTeste()) { ch.className = 'chip'; ch.textContent = 'TESTE · ' + CONTA.dias_teste + (CONTA.dias_teste == 1 ? ' DIA' : ' DIAS'); }
   else { ch.className = 'chip'; ch.style.color = '#ffb3b3'; ch.textContent = 'SEM PLANO ATIVO'; }
   var prox = NIVEIS.find(function (n) { return v < n.meta; }) || NIVEIS[NIVEIS.length - 1], ant = NIVEIS[NIVEIS.indexOf(prox) - 1], base = ant ? ant.meta : 0;
-  $('#pPlaca').src = placa(prox); $('#pPlays').textContent = mil(v) + ' plays válidos';
+  $('#pPlaca').src = placa(prox); $('#pPlays').textContent = mil(v) + (p.plano === 'ilimitado' ? ' plays' : ' plays válidos');
   $('#pMeta').textContent = v >= 1000000 ? 'todas as placas conquistadas' : 'faltam ' + mil(prox.meta - v) + ' para ' + prox.n;
   $('#pBar').style.width = Math.min(100, pct(v - base, prox.meta - base)) + '%';
   $('#lat').innerHTML = esc(p.email || '') + '<br><a class="sair" style="cursor:pointer;color:var(--suave)" onclick="sair()">Sair da conta</a>';
@@ -345,11 +349,11 @@ function vai() {
   if (!CONTA) return;
   var h = (location.hash || '#/videos').slice(2).split('/'), r = h[0] || 'videos';
   marca(r === 'video' ? 'videos' : r); window.scrollTo(0, 0);
-  var f = { videos: telaVideos, novo: telaNovo, video: function () { telaVideo(h[1]); }, premiacoes: telaPremios, planos: telaPlanos, conta: telaConta, admin: telaAdmin }[r] || telaVideos;
+  var f = { videos: telaVideos, geral: telaGeral, novo: telaNovo, video: function () { telaVideo(h[1]); }, premiacoes: telaPremios, planos: telaPlanos, conta: telaConta, admin: telaAdmin }[r] || telaVideos;
   f();
 }
 function abas() { return '<div class="abas" id="abas">' + [[1, 'Hoje'], [7, '7 dias'], [30, '30 dias'], [0, 'Tudo']].map(function (a) { return '<button data-d="' + a[0] + '"' + (dias == a[0] ? ' class="on"' : '') + '>' + a[1] + '</button>'; }).join('') + '</div>'; }
-function ligaAbas() { document.querySelectorAll('#abas button').forEach(function (b) { b.onclick = function () { dias = +b.dataset.d; sb.rpc('tp_metricas', { dias: dias }).then(function (r) { MET = r.data || { videos: [] }; vai(); }); }; }); }
+function ligaAbas() { document.querySelectorAll('#abas button').forEach(function (b) { b.onclick = function () { dias = +b.dataset.d; painel(null).then(function (d) { PAINEL = d; vai(); }); }; }); }
 function kpi(rot, val, obs, forte) { return '<div class="kpi' + (forte ? ' forte' : '') + '"><small>' + rot + '</small><strong>' + val + '</strong><em>' + (obs || '&nbsp;') + '</em></div>'; }
 
 function telaVideos() {
@@ -358,7 +362,7 @@ function telaVideos() {
     return '<a class="video" href="#/video/' + encodeURIComponent(v.versao) + '" style="animation-delay:' + (i * .05) + 's"><div class="capa" style="background-image:url(\'' + esc(v.capa || '') + '\')">' +
       '<span class="ao">' + (v.tipo === 'vsl' ? 'VSL' : v.tipo.toUpperCase()) + '</span>' + (v.duracao ? '<span class="dur">' + mmss(v.duracao) + '</span>' : '') + '</div>' +
       '<div class="corpo"><b>' + esc(v.nome) + '</b><div class="of">' + esc(v.oferta || 'Sem oferta definida') + '</div>' +
-      '<div class="nums"><div><small>Visitas</small><strong>' + mil(m.visitas) + '</strong></div><div><small>Plays</small><strong>' + mil(m.deram_play) + '</strong></div><div><small>Clicaram</small><strong>' + mil(m.clicaram) + '</strong></div></div></div></a>';
+      '<div class="nums"><div><small>Plays</small><strong>' + mil(m.deram_play) + '</strong></div><div><small>' + (v.tipo === 'audio' ? 'Ouviram tudo' : v.tipo === 'quiz' ? 'Chegaram no fim' : 'No preço') + '</small><strong>' + pct(m.viram_planos, v.tipo === 'quiz' ? m.visitas : m.deram_play) + '%</strong></div><div><small>Cliques</small><strong>' + mil(m.clicaram) + '</strong></div></div></div></a>';
   }).join('');
   $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Meus vídeos</h1><p class="sub">Olá, ' + esc((perfil().nome || '').split(' ')[0]) + '. Aqui estão as suas VSLs e o que cada uma está fazendo.</p></div>' + abas() + '</div>' +
     '<div class="videos">' + cards + '<a class="novo" href="#/novo"><div><div class="mais">+</div><b>Cadastrar vídeo</b><p style="margin:4px 0 0;font-size:13px">Receba o código pronto para colar na sua página.</p></div></a></div>';
@@ -393,38 +397,94 @@ function telaNovo() {
 function codigo(v) {
   return '<div id="tp-' + v.versao + '"></div>\n<script src="' + PLAYER_URL + '" data-versao="' + v.versao + '" async><\/script>';
 }
-function curvaSvg(c, dur) {
-  if (!c || !c.length) return '<p class="vazio">A curva aparece quando as primeiras pessoas assistirem.</p>';
-  var W = 1000, H = 260, L = 40, B = 26, T = 10, max = Math.max(dur || 0, c[c.length - 1][0], 5);
-  var pts = c.map(function (p) { return [L + p[0] / max * (W - L - 10), T + (1 - p[1] / 100) * (H - T - B)]; });
-  var linhas = [0, 25, 50, 75, 100].map(function (y) { var yy = T + (1 - y / 100) * (H - T - B); return '<line x1="' + L + '" x2="' + W + '" y1="' + yy + '" y2="' + yy + '" stroke="#252935"/><text x="4" y="' + (yy + 4) + '">' + y + '%</text>'; }).join('');
-  var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">' + linhas + '<path d="' + d + ' L' + pts[pts.length - 1][0] + ' ' + (H - B) + ' L' + L + ' ' + (H - B) + 'Z" fill="rgba(198,255,61,.12)"/><path d="' + d + '" fill="none" stroke="#c6ff3d" stroke-width="3"/>' +
-    '<text x="' + L + '" y="' + (H - 6) + '">0:00</text><text x="' + (W - 40) + '" y="' + (H - 6) + '">' + mmss(max) + '</text></svg>';
+/* ===== métricas completas (mesmas do painel antigo) ===== */
+var CORES = ['#c6ff3d', '#9b7bff', '#2fd08a', '#e9ffb0', '#4cc3ff'];
+var NOME_FUNIL = { quiz: 'Quiz → VSL', direto: 'Anúncio → VSL direta', 'quiz-audio': 'Quiz → Áudio', 'quiz-etapas': 'Quiz', '(sem)': 'Sem funil' };
+function nomeV(k) { var v = VIDEOS.find(function (x) { return x.versao === k; }); return v ? v.nome : k; }
+function painel(video) { return sb.rpc('tp_painel', { p_dias: dias, p_video: video || null }).then(function (r) { if (r.error) throw r.error; return r.data; }); }
+function playsPlaca() { return perfil().plano === 'ilimitado' ? (PAINEL.plays_total || 0) : (CONTA.plays_validos || 0); }
+function curva(series, preco) {
+  var W = 1000, H = 300, L = 46, R = 14, T = 14, B = 30, dur = Math.max.apply(null, series.map(function (s) { return s.r.duracao || 0; }).concat([60]));
+  var x = function (t) { return L + (W - L - R) * t / dur; }, y = function (p) { return T + (H - T - B) * (1 - p / 100); };
+  var g = '<defs>' + series.map(function (s, i) { return '<linearGradient id="gr' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + s.cor + '" stop-opacity=".28"/><stop offset="1" stop-color="' + s.cor + '" stop-opacity="0"/></linearGradient>'; }).join('') + '</defs>';
+  [0, 25, 50, 75, 100].forEach(function (p) { g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(p) + '" y2="' + y(p) + '" stroke="#252935"/><text x="' + (L - 10) + '" y="' + (y(p) + 4) + '" text-anchor="end">' + p + '%</text>'; });
+  var passo = dur > 600 ? 120 : dur > 240 ? 30 : 15; for (var t = 0; t <= dur; t += passo) g += '<text x="' + x(t) + '" y="' + (H - 8) + '" text-anchor="middle">' + mmss(t) + '</text>';
+  if (preco) g += '<line x1="' + x(preco) + '" x2="' + x(preco) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#e9ffb0" stroke-opacity=".7" stroke-dasharray="5 5"/><text x="' + (x(preco) + 8) + '" y="' + (T + 14) + '" style="fill:#e9ffb0;font-weight:700">preço ' + mmss(preco) + '</text>';
+  var tem = false;
+  series.forEach(function (s, i) {
+    if (!s.r.curva || !s.r.curva.length) return; tem = true;
+    var pts = s.r.curva.map(function (c) { return x(c[0]).toFixed(1) + ',' + y(c[1]).toFixed(1); });
+    g += '<polygon fill="url(#gr' + i + ')" points="' + x(0) + ',' + y(0) + ' ' + pts.join(' ') + ' ' + x(s.r.curva[s.r.curva.length - 1][0]) + ',' + y(0) + '"/><polyline fill="none" stroke="' + s.cor + '" stroke-width="2.5" stroke-linejoin="round" points="' + pts.join(' ') + '"/>';
+    s.r.curva.forEach(function (c) { g += '<circle cx="' + x(c[0]) + '" cy="' + y(c[1]) + '" r="8" fill="transparent" data-t="' + esc(s.nome) + ': ' + c[1] + '% ainda assistindo em ' + mmss(c[0]) + '"/>'; });
+  });
+  if (!tem) return '<p class="vazio">A curva aparece quando as primeiras pessoas assistirem.</p>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Curva de retenção">' + g + '</svg>';
+}
+function funil(r, cor, au) {
+  function e(n, v, b) { return '<div class="etapa"><div class="linha"><span>' + n + '</span><b>' + mil(v) + ' <span style="color:var(--fraco);font-weight:500">· ' + pct(v, b) + '%</span></b></div><div class="trilho"><i style="width:' + pct(v, b) + '%;background:' + cor + '"></i></div></div>'; }
+  return '<div class="funil">' + e('Abriram a página', r.visitas, r.visitas) + e(au ? 'Deram play no áudio' : 'Vídeo começou', r.deram_play, r.visitas) + (au ? '' : e('Ligaram o som', r.ligaram_som, r.visitas)) + e(au ? 'Ouviram até o fim' : 'Chegaram no preço', r.viram_planos, r.visitas) + e(au ? 'Clicaram no vídeo' : 'Clicaram para comprar', r.clicaram, r.visitas) + '</div>';
+}
+function tabela(obj, col, sem) {
+  var k = Object.keys(obj || {}); if (!k.length) return '<p class="vazio">Sem dados neste período.</p>';
+  if (col !== 'Dia') k.sort(function (a, b) { return obj[b].visitas - obj[a].visitas; });
+  return '<table><tr><th>' + col + '</th><th>Visitas</th><th>Som</th><th>No preço</th><th>Cliques</th>' + (sem ? '' : '<th>Média</th>') + '</tr>' + k.map(function (n) { var r = obj[n];
+    return '<tr><td>' + esc(n) + '</td><td>' + mil(r.visitas) + '</td><td>' + (r.ligaram_som != null ? pct(r.ligaram_som, r.visitas) + '%' : '-') + '</td><td>' + mil(r.viram_planos) + ' <span style="color:var(--fraco)">(' + pct(r.viram_planos, r.visitas) + '%)</span></td><td>' + mil(r.clicaram) + '</td>' + (sem ? '' : '<td>' + mmss(r.media_assistida) + '</td>') + '</tr>'; }).join('') + '</table>';
+}
+function dias2(o) { var r = {}; Object.keys(o || {}).sort().reverse().forEach(function (k) { var v = o[k]; r[k.split('-').reverse().join('/')] = { visitas: v.visitas, ligaram_som: null, viram_planos: v.viram_planos, clicaram: v.clicaram }; }); return r; }
+function ajustes(v) {
+  return '<div class="dois" style="margin-top:16px"><div class="cartao"><h3>Código para colar na página</h3><button class="btn sec copiar" id="cp">Copiar código</button><pre id="cod">' + esc(codigo(v)) + '</pre>' +
+    '<p class="dica">Cole onde o vídeo deve aparecer. No botão de compra, coloque <b>class="tp-oculto"</b> para ele surgir no segundo ' + (v.botao || 0) + '.<br>Para assistir sem contar nas métricas, abra sua página uma vez com <b>?tpdono=1</b> no final do link.</p></div>' +
+    '<div class="cartao"><h3>Ajustes</h3><div class="aviso" id="av"></div><form id="fa"><div class="campo"><label>Segundo da oferta</label><input name="botao" type="number" min="0" value="' + (v.botao || 0) + '"></div>' +
+    '<div class="campo"><label>Cor do player</label><input name="cor" type="color" value="' + esc(v.cor || '#d6006d') + '" style="height:44px;padding:4px"></div>' +
+    '<button class="btn" type="submit">Salvar ajustes</button> <button class="btn sec" type="button" id="apaga">Apagar vídeo</button></form></div></div>';
+}
+function ligaAjustes(v) {
+  $('#cp').onclick = function () { navigator.clipboard.writeText(codigo(v)).then(function () { toast('Código copiado'); }); };
+  $('#fa').onsubmit = function (ev) { ev.preventDefault(); var d = Object.fromEntries(new FormData(ev.target));
+    sb.from('videos').update({ botao: +d.botao, cor: d.cor }).eq('id', v.id).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); v.botao = +d.botao; v.cor = d.cor; toast('Ajustes salvos'); telaVideo(v.versao); }); };
+  $('#apaga').onclick = function () { var b = this; if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Clique de novo para apagar'; return; }
+    sb.from('videos').delete().eq('id', v.id).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); VIDEOS = VIDEOS.filter(function (x) { return x.id !== v.id; }); toast('Vídeo apagado'); location.hash = '#/videos'; }); };
 }
 function telaVideo(versao) {
   versao = decodeURIComponent(versao || ''); var v = VIDEOS.find(function (x) { return x.versao === versao; });
   if (!v) { location.hash = '#/videos'; return; }
-  var m = metDe(versao);
-  $('#tela').innerHTML = faixa() + '<a class="volta" href="#/videos">← Meus vídeos</a><div class="cab"><div><h1>' + esc(v.nome) + '</h1><p class="sub">' + esc(v.oferta || '') + ' · oferta aparece em ' + mmss(v.botao) + '</p></div>' + abas() + '</div>' +
-    '<div class="kpis">' + kpi('Visitas', mil(m.visitas)) + kpi('Deram play', mil(m.deram_play), pct(m.deram_play, m.visitas) + '% das visitas') + kpi('Média assistida', mmss(m.media_assistida), 'de ' + mmss(v.duracao)) +
-    kpi('Viram a oferta', mil(m.viram_planos), pct(m.viram_planos, m.deram_play) + '% de quem deu play', true) + kpi('Clicaram', mil(m.clicaram), pct(m.clicaram, m.viram_planos) + '% de quem viu') + '</div>' +
-    '<div class="cartao" style="margin-bottom:16px"><h3>Retenção segundo a segundo</h3>' + curvaSvg(m.curva, v.duracao) + '</div>' +
-    '<div class="dois"><div class="cartao"><h3>Código para colar na página</h3><button class="btn sec copiar" id="cp">Copiar código</button><pre id="cod">' + esc(codigo(v)) + '</pre>' +
-    '<p class="dica">Cole onde o vídeo deve aparecer. No botão de compra, coloque <b>class="tp-oculto"</b> para ele surgir no segundo ' + v.botao + '.<br>Para assistir sem contar nas métricas, abra sua página uma vez com <b>?tpdono=1</b> no final do link.</p></div>' +
-    '<div class="cartao"><h3>Ajustes</h3><div class="aviso" id="av"></div><form id="fa"><div class="campo"><label>Segundo da oferta</label><input name="botao" type="number" min="0" value="' + (v.botao || 0) + '"></div>' +
-    '<div class="campo"><label>Cor do player</label><input name="cor" type="color" value="' + esc(v.cor || '#d6006d') + '" style="height:44px;padding:4px"></div>' +
-    '<button class="btn" type="submit">Salvar ajustes</button> <button class="btn sec" type="button" id="apaga">Apagar vídeo</button></form></div></div>';
+  $('#tela').innerHTML = '<p class="vazio">Carregando as métricas…</p>';
+  painel(versao).then(function (d) {
+    var t = d.total, volta = faixa() + '<a class="volta" href="#/videos">← Meus vídeos</a>', au = v.tipo === 'audio';
+    if (v.tipo === 'quiz') {
+      var cv = t.curva || [], n = cv.length;
+      var lin = cv.map(function (p, i) { var q = Math.round(p[1] * t.visitas / 100), nome = i == 0 ? 'Tela 1 · abriu o quiz' : (i == n - 1 ? 'Tela ' + (i + 1) + ' · chegou no vídeo' : 'Tela ' + (i + 1)), cai = i ? Math.round((cv[i - 1][1] - p[1]) * 10) / 10 : 0;
+        return '<div class="tela-quiz"><span>' + nome + '</span><div class="tq-barra"><i style="width:' + p[1] + '%"></i></div><span><strong>' + mil(q) + '</strong> · ' + p[1] + '%' + (cai > 0 ? ' <small style="color:#ff7a7a">-' + cai + '</small>' : '') + '</span></div>'; }).join('');
+      $('#tela').innerHTML = volta + '<div class="cab"><div><h1>' + esc(v.nome) + '</h1><p class="sub">' + esc(v.oferta || '') + ' · ' + n + ' telas do primeiro toque até o vídeo</p></div>' + abas() + '</div>' +
+        '<div class="kpis">' + kpi('Abriram o quiz', mil(t.visitas), 'entraram pelo link') + kpi('Chegaram no vídeo', mil(t.viram_planos), pct(t.viram_planos, t.visitas) + '% de quem abriu', 1) + kpi('Ficaram no meio', mil(t.visitas - t.viram_planos), 'saíram antes do vídeo') + '</div>' +
+        '<div class="cartao"><h3>Quantas pessoas chegam em cada tela</h3>' + (n ? lin : '<p class="dica">Ainda sem visitas.</p>') + '<p class="dica">O número vermelho é quanto caiu em relação à tela anterior. A tela com a maior queda é a pergunta que mais faz a pessoa desistir.</p></div>' +
+        '<div class="cartao" style="margin-top:16px"><h3>Por anúncio (utm_content)</h3>' + tabela(d.anuncio, 'Anúncio', 1) + '</div>' + ajustes(v);
+      ligaAbas(); ligaAjustes(v); return;
+    }
+    var f = d.funil || {}, se = Object.keys(f).map(function (k, i) { return { nome: NOME_FUNIL[k] || k, cor: CORES[i % CORES.length], r: f[k] }; });
+    if (!se.length) se = [{ nome: 'Total', cor: CORES[0], r: t }];
+    var dur = v.duracao || t.duracao;
+    $('#tela').innerHTML = volta + '<div class="cab"><div><h1>' + esc(v.nome) + '</h1><p class="sub">' + esc(v.oferta || '') + ' · ' + (au ? mmss(dur) + ' de áudio' : mmss(dur) + ' de vídeo · preço aos ' + mmss(v.botao)) + '</p></div>' + abas() + '</div>' +
+      (au ? '<div class="kpis">' + kpi('Viram a tela', mil(t.visitas), 'chegaram no resultado') + kpi('Plays', mil(t.deram_play), pct(t.deram_play, t.visitas) + '% de quem viu a tela') + kpi('Tempo médio', mmss(t.media_assistida), 'de ' + mmss(dur)) + kpi('Ouviram até o fim', pct(t.viram_planos, t.deram_play) + '%', mil(t.viram_planos) + ' pessoas', 1) + kpi('Clicaram no vídeo', mil(t.clicaram), pct(t.clicaram, t.visitas) + '% de quem viu a tela') + '</div>'
+        : '<div class="kpis">' + kpi('Visitas', mil(t.visitas), 'abriram a página') + kpi('Plays', mil(t.deram_play), pct(t.deram_play, t.visitas) + '% das visitas') + kpi('Ligaram o som', mil(t.ligaram_som), pct(t.ligaram_som, t.deram_play) + '% de quem deu play') + kpi('Tempo médio', mmss(t.media_assistida), 'de ' + mmss(dur)) + kpi('Chegaram no preço', pct(t.viram_planos, t.deram_play) + '%', mil(t.viram_planos) + ' pessoas', 1) + kpi('Cliques no comprar', mil(t.clicaram), pct(t.clicaram, t.viram_planos) + '% de quem viu o preço') + '</div>') +
+      '<div class="cartao" style="margin-bottom:16px"><h3>Retenção: quantos ainda estão ' + (au ? 'ouvindo' : 'assistindo') + '</h3>' + curva(se, au ? 0 : v.botao) + '<div class="leg">' + se.map(function (s) { return '<span><i style="background:' + s.cor + '"></i>' + esc(s.nome) + '</span>'; }).join('') + '</div><p class="dica">Passe o mouse na linha para ver o número de cada momento. Queda forte = trecho que faz a pessoa sair. O ideal é a curva chegar alta na linha amarela do preço.</p></div>' +
+      '<div class="dois" style="margin-bottom:16px"><div class="grade">' + se.map(function (s) { return '<div class="cartao"><h3 style="color:' + s.cor + '">' + esc(s.nome) + '</h3>' + funil(s.r, s.cor, au) + '<p class="dica">' + (au ? 'Tempo médio ouvido ' + mmss(s.r.media_assistida) + ' · ' + pct(s.r.clicaram, s.r.deram_play) + '% de quem deu play clicou no vídeo' : 'Tempo médio ' + mmss(s.r.media_assistida) + ' · ' + pct(s.r.clicaram, s.r.viram_planos) + '% de quem viu o preço clicou') + '</p></div>'; }).join('') + '</div>' +
+      '<div class="cartao"><h3>Aparelho</h3>' + tabela(d.aparelho, 'Aparelho', 1) + '</div></div>' +
+      '<div class="cartao" style="margin-bottom:16px"><h3>Por anúncio (utm_content)</h3>' + tabela(d.anuncio, 'Anúncio') + '</div>' +
+      '<div class="cartao" style="margin-bottom:16px"><h3>Por campanha (utm_campaign)</h3>' + tabela(d.campanha, 'Campanha') + '</div>' +
+      '<div class="cartao"><h3>Por dia</h3>' + tabela(dias2(d.dia), 'Dia', 1) + '</div>' + ajustes(v);
+    ligaAbas(); ligaAjustes(v);
+  }).catch(function (e) { $('#tela').innerHTML = '<div class="cartao"><p class="vazio">Não consegui ler os números agora: ' + esc(traduz(e.message)) + '</p></div>'; });
+}
+function telaGeral() {
+  var d = PAINEL, t = d.total;
+  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Visão geral</h1><p class="sub">Todos os vídeos somados.</p></div>' + abas() + '</div><div class="kpis">' + kpi('Visitas', mil(t.visitas)) + kpi('Plays', mil(t.deram_play), pct(t.deram_play, t.visitas) + '% das visitas') + kpi('Ligaram o som', pct(t.ligaram_som, t.deram_play) + '%') + kpi('Chegaram no preço', mil(t.viram_planos), pct(t.viram_planos, t.deram_play) + '% de quem deu play', 1) + kpi('Cliques no comprar', mil(t.clicaram)) + '</div>' +
+    '<div class="cartao" style="margin-bottom:16px"><h3>Vídeos</h3>' + tabela(Object.fromEntries((d.videos || []).map(function (v) { return [nomeV(v.video), v]; })), 'Vídeo') + '</div><div class="dois"><div class="cartao"><h3>Por dia</h3>' + tabela(dias2(d.dia), 'Dia', 1) + '</div><div class="cartao"><h3>Aparelho</h3>' + tabela(d.aparelho, 'Aparelho', 1) + '</div></div>';
   ligaAbas();
-  $('#cp').onclick = function () { navigator.clipboard.writeText(codigo(v)).then(function () { toast('Código copiado'); }); };
-  $('#fa').onsubmit = function (ev) { ev.preventDefault(); var d = Object.fromEntries(new FormData(ev.target));
-    sb.from('videos').update({ botao: +d.botao, cor: d.cor }).eq('id', v.id).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); v.botao = +d.botao; v.cor = d.cor; toast('Ajustes salvos'); telaVideo(versao); }); };
-  $('#apaga').onclick = function () { var b = this; if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Clique de novo para apagar'; return; }
-    sb.from('videos').delete().eq('id', v.id).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); VIDEOS = VIDEOS.filter(function (x) { return x.id !== v.id; }); toast('Vídeo apagado'); location.hash = '#/videos'; }); };
 }
 
 function telaPremios() {
-  var v = CONTA.plays_validos || 0, conq = (CONTA.placas || []).map(function (p) { return p.marca; });
+  var v = playsPlaca(), conq = (CONTA.placas || []).map(function (p) { return p.marca; });
   var proxI = NIVEIS.findIndex(function (n) { return v < n.meta; }); if (proxI < 0) proxI = NIVEIS.length;
   var passos = NIVEIS.map(function (n, i) {
     var ok = conq.indexOf(n.meta) >= 0 || v >= n.meta, prox = i === proxI, base = i ? NIVEIS[i - 1].meta : 0;
@@ -491,6 +551,9 @@ function parabens() {
   f.classList.add('on');
   $('#okFesta').onclick = function () { f.classList.remove('on'); sb.from('placas').update({ vista: true }).eq('marca', nova.marca).then(function () {}); nova.vista = true; };
 }
+
+/* ===== dica ao passar o mouse na curva ===== */
+document.addEventListener('mousemove', function (e) { var tip = $('#tip'); if (!tip) return; var t = e.target.getAttribute && e.target.getAttribute('data-t'); if (t) { tip.textContent = t; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; } else tip.style.display = 'none'; });
 
 /* ===== início ===== */
 if (/type=recovery/.test(location.hash)) recuperando = true;
