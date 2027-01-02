@@ -321,7 +321,7 @@ function topo() {
   $('#ini').textContent = (p.nome || p.email || '?').trim().charAt(0).toUpperCase();
   $('#mAdmin').style.display = admin() ? '' : 'none';
   var ch = $('#chip');
-  if (pago()) { ch.className = 'chip pago'; ch.textContent = 'PLANO ' + String(p.plano).toUpperCase(); }
+  if (pago()) { ch.className = 'chip pago'; ch.textContent = p.plano === 'ilimitado' ? 'ILIMITADO' : 'PLANO ' + String(p.plano).toUpperCase(); }
   else if (emTeste()) { ch.className = 'chip'; ch.textContent = 'TESTE · ' + CONTA.dias_teste + (CONTA.dias_teste == 1 ? ' DIA' : ' DIAS'); }
   else { ch.className = 'chip'; ch.style.color = '#ffb3b3'; ch.textContent = 'SEM PLANO ATIVO'; }
   var prox = NIVEIS.find(function (n) { return v < n.meta; }) || NIVEIS[NIVEIS.length - 1], ant = NIVEIS[NIVEIS.indexOf(prox) - 1], base = ant ? ant.meta : 0;
@@ -441,7 +441,7 @@ function telaPremios() {
 
 function telaPlanos() {
   var p = perfil(), email = p.email || '';
-  var cards = PLANOS.filter(function (x) { return x.codigo !== 'teste'; }).map(function (x, i) {
+  var cards = PLANOS.filter(function (x) { return +x.preco > 0; }).map(function (x, i) {
     var b = BENEF[x.codigo] || { itens: [], nao: [] }, atual = pago() && p.plano === x.codigo;
     return '<div class="plano' + (x.codigo === 'pro' ? ' destaque' : '') + '" style="animation-delay:' + (i * .07) + 's">' + (x.codigo === 'pro' ? '<span class="tag">MAIS ESCOLHIDO</span>' : '') +
       '<h3>' + esc(x.nome) + '</h3><div class="para">' + esc(b.para || '') + '</div>' +
