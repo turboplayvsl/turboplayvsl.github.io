@@ -187,6 +187,38 @@ pre{background:#0a0b0e;border:1px solid var(--linha);border-radius:12px;padding:
 
 .tela-quiz{display:grid;grid-template-columns:190px 1fr 120px;gap:10px;align-items:center;margin:6px 0;font-size:14px}.tq-barra{background:#1a1d26;border-radius:6px;height:22px;overflow:hidden}.tq-barra i{display:block;height:100%;background:var(--lar)}
 @media(max-width:700px){.tela-quiz{grid-template-columns:1fr 90px}.tela-quiz .tq-barra{grid-column:1/-1;grid-row:2}}
+
+/* envio de vídeo */
+.solta{display:block;border:2px dashed var(--linha);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;transition:.2s;background:var(--painel2)}
+.solta input{display:none}.solta:hover,.solta.sobre{border-color:var(--lar);background:rgba(198,255,61,.06)}.solta.ok{border-style:solid;border-color:var(--verde)}
+.solta-in{display:grid;gap:6px;justify-items:center;color:var(--suave)}.solta-in b{color:var(--texto);font-size:16px}
+.progresso{display:none;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--suave)}.pg-barra{flex:1;height:8px;border-radius:9px;background:var(--painel2);overflow:hidden}.pg-barra i{display:block;height:100%;width:0;background:var(--lar);transition:width .2s}
+.capa-prev{aspect-ratio:16/9;border-radius:12px;border:1px solid var(--linha);background:var(--painel2) center/cover;display:grid;place-items:center;font-size:12px;color:var(--fraco);text-align:center;padding:8px}
+.link-alt{margin-top:10px;font-size:13px;color:var(--suave)}.link-alt summary{cursor:pointer}.link-alt input{margin-top:8px}
+.utm-abas{margin:6px 0 10px}.utm-txt{white-space:pre-wrap;word-break:break-all;font-size:13px}
+/* menu da conta */
+.conta-wrap{position:relative}button.perfil{cursor:pointer;color:var(--texto);padding:0;overflow:hidden}button.perfil:hover{border-color:var(--lar)}
+.menu-conta{position:absolute;right:0;top:46px;width:290px;background:var(--painel);border:1px solid var(--linha);border-radius:16px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:none;z-index:30}
+.menu-conta.on{display:block;animation:surge .18s ease-out}
+.mc-topo{display:flex;gap:12px;align-items:center;padding:8px 8px 14px;border-bottom:1px solid var(--linha);margin-bottom:6px}.mc-topo b{display:block}.mc-topo small{display:block;color:var(--suave);font-size:12px;word-break:break-all}
+.mc-plano{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--lar);text-transform:uppercase}
+.perfil.grande{width:48px;height:48px;flex:none;font-size:18px;overflow:hidden}.perfil.enorme{width:96px;height:96px;flex:none;font-size:36px;overflow:hidden}
+.mc-item{display:block;padding:10px;border-radius:10px;color:var(--texto);text-decoration:none;font-size:14px;cursor:pointer}.mc-item:hover{background:var(--painel2)}.mc-item.sair{color:#ff8a8a;border-top:1px solid var(--linha);margin-top:6px;border-radius:0 0 10px 10px}
+.mc-rot{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--fraco);text-transform:uppercase;padding:10px 10px 6px}
+.tema-sel{display:flex;gap:4px;background:var(--painel2);border:1px solid var(--linha);border-radius:12px;padding:4px;margin:0 6px 4px}
+.tema-sel button{flex:1;border:0;background:none;color:var(--suave);font:600 13px Figtree,sans-serif;padding:8px 6px;border-radius:9px;cursor:pointer}.tema-sel button.on{background:var(--lar);color:#0b0c10}
+.conta-grade{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}@media(max-width:1000px){.conta-grade{grid-template-columns:1fr}}
+.foto-linha{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+/* tema claro */
+html[data-tema=claro]{--bg:#f4f5f8;--painel:#ffffff;--painel2:#eef0f4;--linha:#dde1e8;--texto:#15171d;--suave:#535a69;--fraco:#868c9b;--lar:#4f7f00;--ama:#6d7f00;--verde:#138a55}
+html[data-tema=claro] aside{background:rgba(255,255,255,.8)}html[data-tema=claro] .topo{background:rgba(244,245,248,.86)}
+html[data-tema=claro] .btn:not(.sec),html[data-tema=claro] .tema-sel button.on,html[data-tema=claro] .abas button.on{background:#c6ff3d;color:#0b0c10}
+html[data-tema=claro] .perfil{background:linear-gradient(135deg,#ffffff,#e9ecf2)}
+html[data-tema=claro] svg line[stroke="#252935"]{stroke:#e2e5ec}html[data-tema=claro] polyline[stroke="#c6ff3d"]{stroke:#5f9400}html[data-tema=claro] .tq-barra{background:#e7eaf0}html[data-tema=claro] .tq-barra i{background:#9bd600}
+html[data-tema=claro] .menu-conta{box-shadow:0 24px 60px rgba(20,25,40,.18)}
+@media(max-width:820px){.menu-conta{position:fixed;left:12px;right:12px;top:64px;width:auto}}
+html[data-tema=claro] svg line[stroke="#e9ffb0"]{stroke:#a38b00}html[data-tema=claro] svg text[style*="e9ffb0"]{fill:#8a7400!important}
+.app{overflow-x:clip}#tela pre{max-width:100%;overflow-x:auto}
 </style></head><body>
 <div id="raiz"><p class="vazio" style="padding-top:40vh">Carregando…</p></div>
 <div class="festa" id="festa"></div><div class="toast" id="toast"></div><div id="tip"></div>
@@ -312,17 +344,16 @@ function abreApp() {
     '<a href="#/novo" data-r="novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Novo vídeo</a>' +
     '<a href="#/premiacoes" data-r="premiacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3a3 3 0 01-3 4M7 6H4a3 3 0 003 4"/></svg>Premiações</a>' +
     '<a href="#/planos" data-r="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Planos</a>' +
-    '<a href="#/conta" data-r="conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Minha conta</a>' +
     '<a href="#/admin" data-r="admin" id="mAdmin" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>Administrador</a>' +
     '</nav><div class="rodape-lat" id="lat"></div></aside>' +
-    '<div class="conteudo"><div class="topo"><span class="chip" id="chip"></span><a class="premio" href="#/premiacoes"><img class="ic" id="pPlaca" alt=""><div class="tx"><b id="pPlays">0 plays válidos</b> · <span id="pMeta"></span><div class="bar"><i id="pBar" style="width:0"></i></div></div></a><div class="perfil" id="ini"></div></div>' +
+    '<div class="conteudo"><div class="topo"><span class="chip" id="chip"></span><a class="premio" href="#/premiacoes"><img class="ic" id="pPlaca" alt=""><div class="tx"><b id="pPlays">0 plays válidos</b> · <span id="pMeta"></span><div class="bar"><i id="pBar" style="width:0"></i></div></div></a><div class="conta-wrap"><button class="perfil" id="ini" type="button" aria-label="Minha conta"></button><div class="menu-conta" id="menuConta"></div></div></div>' +
     '<main id="tela"><p class="vazio">Carregando seu painel…</p></main></div></div>';
   addEventListener('hashchange', vai);
   carrega().then(function () { topo(); vai(); parabens(); }).catch(function (e) { $('#tela').innerHTML = '<div class="cartao"><h3>Não deu para carregar</h3><p>' + esc(traduz(e.message)) + '</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>'; });
 }
 function topo() {
   var p = perfil(), v = playsPlaca();
-  $('#ini').textContent = (p.nome || p.email || '?').trim().charAt(0).toUpperCase();
+  montaMenuConta();
   $('#mAdmin').style.display = admin() ? '' : 'none';
   var ch = $('#chip');
   if (pago()) { ch.className = 'chip pago'; ch.textContent = p.plano === 'ilimitado' ? 'ILIMITADO' : 'PLANO ' + String(p.plano).toUpperCase(); }
@@ -332,7 +363,7 @@ function topo() {
   $('#pPlaca').src = placa(prox); $('#pPlays').textContent = mil(v) + (p.plano === 'ilimitado' ? ' plays' : ' plays válidos');
   $('#pMeta').textContent = v >= 1000000 ? 'todas as placas conquistadas' : 'faltam ' + mil(prox.meta - v) + ' para ' + prox.n;
   $('#pBar').style.width = Math.min(100, pct(v - base, prox.meta - base)) + '%';
-  $('#lat').innerHTML = esc(p.email || '') + '<br><a class="sair" style="cursor:pointer;color:var(--suave)" onclick="sair()">Sair da conta</a>';
+  $('#lat').innerHTML = '';
 }
 function sair() { sb.auth.signOut().then(function () { location.hash = ''; location.reload(); }); }
 function faixa() {
@@ -349,51 +380,129 @@ function vai() {
   if (!CONTA) return;
   var h = (location.hash || '#/videos').slice(2).split('/'), r = h[0] || 'videos';
   marca(r === 'video' ? 'videos' : r); window.scrollTo(0, 0);
-  var f = { videos: telaVideos, geral: telaGeral, novo: telaNovo, video: function () { telaVideo(h[1]); }, premiacoes: telaPremios, planos: telaPlanos, conta: telaConta, admin: telaAdmin }[r] || telaVideos;
+  var f = { videos: telaVideos, geral: telaGeral, novo: telaNovo, video: function () { telaVideo(h[1]); }, premiacoes: telaPremios, planos: telaPlanos, conta: function () { telaConta(h[1]); }, admin: telaAdmin }[r] || telaVideos;
   f();
 }
 function abas() { return '<div class="abas" id="abas">' + [[1, 'Hoje'], [7, '7 dias'], [30, '30 dias'], [0, 'Tudo']].map(function (a) { return '<button data-d="' + a[0] + '"' + (dias == a[0] ? ' class="on"' : '') + '>' + a[1] + '</button>'; }).join('') + '</div>'; }
 function ligaAbas() { document.querySelectorAll('#abas button').forEach(function (b) { b.onclick = function () { dias = +b.dataset.d; painel(null).then(function (d) { PAINEL = d; vai(); }); }; }); }
 function kpi(rot, val, obs, forte) { return '<div class="kpi' + (forte ? ' forte' : '') + '"><small>' + rot + '</small><strong>' + val + '</strong><em>' + (obs || '&nbsp;') + '</em></div>'; }
 
+function limiteVideos() { var pl = PLANOS.find(function (x) { return x.codigo === perfil().plano; }); return pl ? pl.limite_videos : 3; }
+/* ===== capas por tipo (igual ao painel antigo, com melhorias) ===== */
+var ONDA = [20, 34, 50, 28, 60, 40, 24, 46, 66, 38, 30, 52, 22, 44, 58, 32, 26, 48, 36, 20, 42, 30, 54, 24, 18, 36, 28];
+function capaSvg(v) {
+  var s, tipo = v.tipo;
+  if (tipo === 'audio') {
+    s = '<rect width="320" height="180" fill="#2a0636"/><circle cx="70" cy="90" r="30" fill="#d6006d"/><path d="M62 76v28l22-14z" fill="#fff"/>' +
+      ONDA.map(function (h, i) { return '<rect x="' + (115 + i * 7) + '" y="' + (90 - h / 2) + '" width="4" height="' + h + '" rx="2" fill="#e3b6cf"/>'; }).join('');
+  } else if (tipo === 'quiz') {
+    var m = /v\d+([ab])$/i.exec(v.versao || ''), rot = m ? 'CAPA ' + m[1].toUpperCase() : 'TELA A TELA';
+    s = '<rect width="320" height="180" fill="#0f1117"/><rect x="110" y="18" width="186" height="6" rx="3" fill="#252935"/><rect x="110" y="18" width="104" height="6" rx="3" fill="#c6ff3d"/>' +
+      '<rect x="24" y="44" width="176" height="12" rx="6" fill="#2b303b"/><rect x="24" y="62" width="120" height="8" rx="4" fill="#20242d"/>' +
+      '<rect x="24" y="82" width="170" height="22" rx="11" fill="none" stroke="#2b303b" stroke-width="2"/><rect x="24" y="110" width="170" height="22" rx="11" fill="#c6ff3d"/><path d="M36 121l5 5 9-10" stroke="#0b0c10" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<rect x="24" y="138" width="170" height="22" rx="11" fill="none" stroke="#2b303b" stroke-width="2"/>' +
+      '<circle cx="256" cy="100" r="38" fill="rgba(198,255,61,.1)" stroke="#c6ff3d" stroke-width="2"/><text x="256" y="116" text-anchor="middle" font-family="Arial" font-weight="700" font-size="46" fill="#c6ff3d">?</text>' +
+      '<text x="296" y="168" text-anchor="end" font-family="Arial" font-weight="700" font-size="11" letter-spacing="1" fill="#8b91a1">' + rot + '</text>';
+  } else {
+    s = '<rect width="320" height="180" fill="#0f1117"/><circle cx="160" cy="90" r="32" fill="#c6ff3d"/><path d="M150 74v32l26-16z" fill="#0b0c10"/>';
+  }
+  return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">' + s + '</svg>');
+}
+function capaDe(v) { return v.capa || capaSvg(v); }
+var NOME_TIPO = { vsl: 'VSL', quiz: 'Quiz', audio: 'Áudio' };
+
 function telaVideos() {
   var cards = VIDEOS.map(function (v, i) {
-    var m = metDe(v.versao);
-    return '<a class="video" href="#/video/' + encodeURIComponent(v.versao) + '" style="animation-delay:' + (i * .05) + 's"><div class="capa" style="background-image:url(\'' + esc(v.capa || '') + '\')">' +
-      '<span class="ao">' + (v.tipo === 'vsl' ? 'VSL' : v.tipo.toUpperCase()) + '</span>' + (v.duracao ? '<span class="dur">' + mmss(v.duracao) + '</span>' : '') + '</div>' +
-      '<div class="corpo"><b>' + esc(v.nome) + '</b><div class="of">' + esc(v.oferta || 'Sem oferta definida') + '</div>' +
-      '<div class="nums"><div><small>Plays</small><strong>' + mil(m.deram_play) + '</strong></div><div><small>' + (v.tipo === 'audio' ? 'Ouviram tudo' : v.tipo === 'quiz' ? 'Chegaram no fim' : 'No preço') + '</small><strong>' + pct(m.viram_planos, v.tipo === 'quiz' ? m.visitas : m.deram_play) + '%</strong></div><div><small>Cliques</small><strong>' + mil(m.clicaram) + '</strong></div></div></div></a>';
+    var m = metDe(v.versao), base = v.tipo === 'quiz' ? m.visitas : m.deram_play;
+    return '<a class="video" href="#/video/' + encodeURIComponent(v.versao) + '" style="animation-delay:' + (i * .05) + 's"><div class="capa" style="background-image:url(\'' + esc(capaDe(v)) + '\')">' +
+      '<span class="ao">● NO AR</span>' + (v.duracao && v.tipo !== 'quiz' ? '<span class="dur">' + mmss(v.duracao) + '</span>' : '') + '</div>' +
+      '<div class="corpo"><b>' + esc(v.nome) + '</b><div class="of">' + esc(v.oferta || 'Sem oferta definida') + ' · ' + (NOME_TIPO[v.tipo] || v.tipo) + '</div>' +
+      '<div class="nums"><div><small>' + (v.tipo === 'quiz' ? 'Abriram' : 'Plays') + '</small><strong>' + mil(v.tipo === 'quiz' ? m.visitas : m.deram_play) + '</strong></div><div><small>' + (v.tipo === 'audio' ? 'Ouviram tudo' : v.tipo === 'quiz' ? 'Chegaram no fim' : 'No preço') + '</small><strong>' + pct(m.viram_planos, base) + '%</strong></div><div><small>Cliques</small><strong>' + mil(m.clicaram) + '</strong></div></div></div></a>';
   }).join('');
-  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Meus vídeos</h1><p class="sub">Olá, ' + esc((perfil().nome || '').split(' ')[0]) + '. Aqui estão as suas VSLs e o que cada uma está fazendo.</p></div>' + abas() + '</div>' +
-    '<div class="videos">' + cards + '<a class="novo" href="#/novo"><div><div class="mais">+</div><b>Cadastrar vídeo</b><p style="margin:4px 0 0;font-size:13px">Receba o código pronto para colar na sua página.</p></div></a></div>';
+  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Meus vídeos</h1><p class="sub">Cada VSL com o player TurboPlay aparece aqui com as métricas dela.</p></div>' + abas() + '</div>' +
+    '<div class="videos">' + cards + '<a class="novo" href="#/novo"><div><div class="mais">+</div><b>Adicionar vídeo</b><p style="margin:4px 0 0;font-size:13px">Envie o vídeo do seu computador e receba o código pronto.</p></div></a></div>';
   ligaAbas();
 }
 
-function limiteVideos() { var pl = PLANOS.find(function (x) { return x.codigo === perfil().plano; }); return pl ? pl.limite_videos : 3; }
+/* ===== envio de arquivo para o TurboPlay (com barra de progresso) ===== */
+var LIMITE_MB = 50;
+function enviaArquivo(arquivo, nome, aoProgresso) {
+  return sb.auth.getSession().then(function (r) {
+    var s = r.data.session; if (!s) throw new Error('Entre de novo na sua conta.');
+    var caminho = s.user.id + '/' + Date.now().toString(36) + '-' + nome;
+    return new Promise(function (ok, erro) {
+      var x = new XMLHttpRequest();
+      x.open('POST', TP_SUPABASE.url + '/storage/v1/object/midias/' + caminho);
+      x.setRequestHeader('Authorization', 'Bearer ' + s.access_token); x.setRequestHeader('apikey', TP_SUPABASE.chavePublica);
+      x.setRequestHeader('Content-Type', arquivo.type || 'application/octet-stream'); x.setRequestHeader('x-upsert', 'false');
+      x.upload.onprogress = function (e) { if (e.lengthComputable && aoProgresso) aoProgresso(e.loaded / e.total); };
+      x.onload = function () { if (x.status >= 200 && x.status < 300) ok(TP_SUPABASE.url + '/storage/v1/object/public/midias/' + caminho); else erro(new Error(x.status === 413 ? 'Arquivo maior que ' + LIMITE_MB + ' MB.' : 'O envio falhou (' + x.status + '). Tente de novo.')); };
+      x.onerror = function () { erro(new Error('Sem conexão durante o envio. Tente de novo.')); };
+      x.send(arquivo);
+    });
+  });
+}
+function nomeLimpo(n) { return (n || 'video').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9.]+/g, '-').slice(-60); }
+function quadroDoVideo(url, seg) {
+  return new Promise(function (ok) {
+    var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+    v.onloadedmetadata = function () { v.currentTime = Math.min(seg, Math.max(0, v.duration / 3)); };
+    v.onseeked = function () { var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); c.toBlob(function (b) { ok({ blob: b, duracao: Math.round(v.duration) }); }, 'image/jpeg', .85); };
+    v.onerror = function () { ok(null); };
+  });
+}
+
 function telaNovo() {
   var lim = limiteVideos(), cheio = lim != null && VIDEOS.length >= lim;
   if (cheio) { $('#tela').innerHTML = faixa() + '<div class="cartao" style="max-width:620px"><h3>Limite do plano</h3><p>Seu plano permite ' + lim + ' vídeos e você já tem ' + VIDEOS.length + '. No Pro os vídeos são ilimitados.</p><a class="btn" href="#/planos">Ver planos</a></div>'; return; }
-  $('#tela').innerHTML = faixa() + '<a class="volta" href="#/videos">← Meus vídeos</a><div class="cab"><div><h1>Novo vídeo</h1><p class="sub">Preencha e receba o código do player para colar na sua página.</p></div></div>' +
+  $('#tela').innerHTML = faixa() + '<a class="volta" href="#/videos">← Meus vídeos</a><div class="cab"><div><h1>Adicionar vídeo</h1><p class="sub">Envie o vídeo, diga em que segundo a oferta aparece e pronto: você recebe o código do player e os parâmetros para os anúncios.</p></div></div>' +
     '<div class="cartao"><div class="aviso" id="av"></div><form id="fv" class="form-video">' +
-    '<div class="campo cheio"><label>O que você vai medir?</label><div class="tipos"><label><input type="radio" name="tipo" value="vsl" checked> VSL</label><label class="off" title="Em breve"><input type="radio" disabled> Quiz (em breve)</label><label class="off" title="Em breve"><input type="radio" disabled> Áudio (em breve)</label></div></div>' +
-    '<div class="campo"><label>Nome do vídeo</label><input name="nome" required placeholder="Ex.: VSL principal"></div>' +
+    '<div class="campo cheio"><label>1. Seu vídeo</label><label class="solta" id="solta"><input type="file" id="arq" accept="video/mp4,video/webm,video/quicktime"><div class="solta-in"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><b>Arraste o vídeo aqui ou clique para escolher</b><small>MP4 do seu computador, até ' + LIMITE_MB + ' MB</small></div></label>' +
+    '<div class="progresso" id="prog"><div class="pg-barra"><i id="pgi"></i></div><span id="pgt"></span></div>' +
+    '<div class="previa" id="prev"><video controls playsinline id="pv"></video></div>' +
+    '<details class="link-alt"><summary>Meu vídeo já está na internet (colar link)</summary><input id="src" type="url" placeholder="https://.../video.mp4 ou .m3u8"></details></div>' +
+    '<div class="campo"><label>2. Nome do vídeo</label><input name="nome" required placeholder="Ex.: VSL principal"></div>' +
     '<div class="campo"><label>Oferta</label><input name="oferta" placeholder="Ex.: Curso de confeitaria"></div>' +
-    '<div class="campo cheio"><label>Link do vídeo</label><input name="src" id="src" type="url" required placeholder="https://.../video.mp4 ou .m3u8"><small>MP4 ou HLS (.m3u8). O envio direto do arquivo pelo painel chega em breve.</small><div class="previa" id="prev"><video muted playsinline id="pv"></video></div></div>' +
-    '<div class="campo"><label>Imagem de capa (link)</label><input name="capa" type="url" placeholder="https://.../capa.jpg"></div>' +
+    '<div class="campo"><label>3. Segundo em que a oferta aparece</label><input name="botao" type="number" min="0" required placeholder="Ex.: 165"><small>Nesse segundo aparecem o botão de compra e os elementos com class="tp-oculto".</small></div>' +
+    '<div class="campo"><label>Duração</label><input name="duracao" id="dur" type="number" min="1" required placeholder="Preenche sozinho"><small>Em segundos. Preenche sozinho ao enviar o vídeo.</small></div>' +
+    '<div class="campo"><label>Capa</label><div class="capa-prev" id="cprev"><span>A capa sai sozinha de um quadro do vídeo</span></div><input type="file" id="arqCapa" accept="image/jpeg,image/png,image/webp" style="margin-top:8px"></div>' +
     '<div class="campo"><label>Cor do player</label><input name="cor" type="color" value="#d6006d" style="height:44px;padding:4px"></div>' +
-    '<div class="campo"><label>Duração (segundos)</label><input name="duracao" id="dur" type="number" min="1" required><small>Preenche sozinho quando o vídeo carrega.</small></div>' +
-    '<div class="campo"><label>Segundo em que a oferta aparece</label><input name="botao" type="number" min="0" required placeholder="Ex.: 165"><small>Os elementos com class="tp-oculto" aparecem nesse segundo.</small></div>' +
-    '<div class="cheio"><button class="btn" type="submit">Salvar e gerar código</button></div></form></div>';
-  $('#src').onchange = function () { var u = this.value.trim(); if (!/\.mp4(\?|$)/i.test(u)) return; $('#prev').style.display = 'block'; var pv = $('#pv'); pv.src = u; pv.onloadedmetadata = function () { if (!$('#dur').value) $('#dur').value = Math.round(pv.duration); }; };
+    '<div class="cheio"><button class="btn" type="submit" id="salvar">Salvar e gerar código</button></div></form></div>';
+  var srcOk = '', capaOk = '', enviando = false;
+  function prog(f, txt) { $('#prog').style.display = 'flex'; $('#pgi').style.width = Math.round(f * 100) + '%'; $('#pgt').textContent = txt; }
+  function escolhe(arquivo) {
+    if (!arquivo) return;
+    if (!/^video\//.test(arquivo.type)) return aviso('#av', 'Escolha um arquivo de vídeo (MP4).');
+    if (arquivo.size > LIMITE_MB * 1048576) return aviso('#av', 'Esse vídeo tem ' + Math.round(arquivo.size / 1048576) + ' MB. O limite hoje é ' + LIMITE_MB + ' MB. Exporte em 720p ou cole o link do vídeo.');
+    $('#av').className = 'aviso'; var local = URL.createObjectURL(arquivo);
+    $('#prev').style.display = 'block'; $('#pv').src = local;
+    var f = document.querySelector('#fv [name=nome]'); if (!f.value) f.value = arquivo.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+    enviando = true; $('#salvar').disabled = true; prog(0, 'Enviando 0%');
+    quadroDoVideo(local, 3).then(function (q) {
+      if (q) { if (!$('#dur').value) $('#dur').value = q.duracao; if (q.blob && !capaOk) { $('#cprev').style.backgroundImage = 'url(' + URL.createObjectURL(q.blob) + ')'; $('#cprev').innerHTML = ''; enviaArquivo(q.blob, 'capa.jpg').then(function (u) { if (!capaOk) capaOk = u; }).catch(function () {}); } }
+    });
+    enviaArquivo(arquivo, nomeLimpo(arquivo.name), function (p) { prog(p, 'Enviando ' + Math.round(p * 100) + '%'); }).then(function (u) {
+      srcOk = u; enviando = false; $('#salvar').disabled = false; prog(1, 'Vídeo enviado ✓'); $('#solta').classList.add('ok');
+    }).catch(function (e) { enviando = false; $('#salvar').disabled = false; $('#prog').style.display = 'none'; aviso('#av', e.message); });
+  }
+  $('#arq').onchange = function () { escolhe(this.files[0]); };
+  var z = $('#solta');
+  ['dragenter', 'dragover'].forEach(function (t) { z.addEventListener(t, function (e) { e.preventDefault(); z.classList.add('sobre'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { z.addEventListener(t, function (e) { e.preventDefault(); z.classList.remove('sobre'); }); });
+  z.addEventListener('drop', function (e) { escolhe(e.dataTransfer.files[0]); });
+  $('#arqCapa').onchange = function () { var a = this.files[0]; if (!a) return; $('#cprev').style.backgroundImage = 'url(' + URL.createObjectURL(a) + ')'; $('#cprev').innerHTML = ''; capaOk = ''; enviaArquivo(a, nomeLimpo(a.name)).then(function (u) { capaOk = u; }).catch(function (e) { aviso('#av', e.message); }); };
   $('#fv').onsubmit = function (ev) {
-    ev.preventDefault(); var d = Object.fromEntries(new FormData(ev.target));
+    ev.preventDefault(); if (enviando) return aviso('#av', 'Espere o vídeo terminar de enviar.');
+    var d = Object.fromEntries(new FormData(ev.target)), src = srcOk || $('#src').value.trim();
+    if (!src) return aviso('#av', 'Envie o vídeo ou cole o link dele.');
     var versao = (d.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'video') + '-' + Math.random().toString(36).slice(2, 6);
-    sb.from('videos').insert({ nome: d.nome.trim(), oferta: d.oferta.trim() || null, tipo: 'vsl', src: d.src.trim(), capa: d.capa.trim() || null, cor: d.cor, duracao: +d.duracao, botao: +d.botao, versao: versao }).select().single().then(function (r) {
+    sb.from('videos').insert({ nome: d.nome.trim(), oferta: d.oferta.trim() || null, tipo: 'vsl', src: src, capa: capaOk || null, cor: d.cor, duracao: +d.duracao, botao: +d.botao, versao: versao }).select().single().then(function (r) {
       if (r.error) return aviso('#av', traduz(r.error.message));
       VIDEOS.unshift(r.data); toast('Vídeo salvo'); location.hash = '#/video/' + encodeURIComponent(versao);
     });
   };
 }
+
 function codigo(v) {
   return '<div id="tp-' + v.versao + '"></div>\n<script src="' + PLAYER_URL + '" data-versao="' + v.versao + '" async><\/script>';
 }
@@ -432,13 +541,14 @@ function tabela(obj, col, sem) {
 }
 function dias2(o) { var r = {}; Object.keys(o || {}).sort().reverse().forEach(function (k) { var v = o[k]; r[k.split('-').reverse().join('/')] = { visitas: v.visitas, ligaram_som: null, viram_planos: v.viram_planos, clicaram: v.clicaram }; }); return r; }
 function ajustes(v) {
-  return '<div class="dois" style="margin-top:16px"><div class="cartao"><h3>Código para colar na página</h3><button class="btn sec copiar" id="cp">Copiar código</button><pre id="cod">' + esc(codigo(v)) + '</pre>' +
+  return cartaoUtm() + '<div class="dois" style="margin-top:16px"><div class="cartao"><h3>Código para colar na página</h3><button class="btn sec copiar" id="cp">Copiar código</button><pre id="cod">' + esc(codigo(v)) + '</pre>' +
     '<p class="dica">Cole onde o vídeo deve aparecer. No botão de compra, coloque <b>class="tp-oculto"</b> para ele surgir no segundo ' + (v.botao || 0) + '.<br>Para assistir sem contar nas métricas, abra sua página uma vez com <b>?tpdono=1</b> no final do link.</p></div>' +
     '<div class="cartao"><h3>Ajustes</h3><div class="aviso" id="av"></div><form id="fa"><div class="campo"><label>Segundo da oferta</label><input name="botao" type="number" min="0" value="' + (v.botao || 0) + '"></div>' +
     '<div class="campo"><label>Cor do player</label><input name="cor" type="color" value="' + esc(v.cor || '#d6006d') + '" style="height:44px;padding:4px"></div>' +
     '<button class="btn" type="submit">Salvar ajustes</button> <button class="btn sec" type="button" id="apaga">Apagar vídeo</button></form></div></div>';
 }
 function ligaAjustes(v) {
+  ligaUtm();
   $('#cp').onclick = function () { navigator.clipboard.writeText(codigo(v)).then(function () { toast('Código copiado'); }); };
   $('#fa').onsubmit = function (ev) { ev.preventDefault(); var d = Object.fromEntries(new FormData(ev.target));
     sb.from('videos').update({ botao: +d.botao, cor: d.cor }).eq('id', v.id).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); v.botao = +d.botao; v.cor = d.cor; toast('Ajustes salvos'); telaVideo(v.versao); }); };
@@ -514,15 +624,92 @@ function telaPlanos() {
     '<div class="planos">' + cards + '</div><div class="formas">Aceitamos: <span>Cartão de crédito</span><span>Pix</span><span>Dois cartões</span><span>Pix + cartão</span><span>Google Pay</span><span>Apple Pay</span></div>';
 }
 
-function telaConta() {
+/* ===== parâmetros de UTM para os anúncios ===== */
+var UTM = {
+  meta: { nome: 'Meta (Facebook e Instagram)', txt: 'utm_source=meta&utm_medium=pago&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&utm_term={{adset.name}}', onde: 'No Gerenciador de Anúncios, abra o anúncio, desça até <b>Rastreamento</b> e cole em <b>Parâmetros de URL</b>. A Meta troca os nomes sozinha.' },
+  google: { nome: 'Google Ads', txt: 'utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_content={creative}&utm_term={keyword}', onde: 'Na campanha, abra <b>Configurações &gt; Opções de URL da campanha</b> e cole em <b>Sufixo do URL final</b>.' },
+  tiktok: { nome: 'TikTok Ads', txt: 'utm_source=tiktok&utm_medium=pago&utm_campaign=__CAMPAIGN_NAME__&utm_content=__CID_NAME__&utm_term=__AID_NAME__', onde: 'No anúncio, ative <b>Parâmetros de URL</b> e cole este texto no fim do link do site.' }
+};
+function cartaoUtm() {
+  return '<div class="cartao" style="margin-top:16px"><h3>Parâmetros para colar nos seus anúncios</h3><p class="dica" style="margin-top:0">Com eles o painel mostra qual campanha e qual anúncio trouxe cada pessoa que assistiu.</p>' +
+    '<div class="abas utm-abas" id="utmAbas">' + Object.keys(UTM).map(function (k, i) { return '<button type="button" data-u="' + k + '"' + (i ? '' : ' class="on"') + '>' + UTM[k].nome.split(' (')[0] + '</button>'; }).join('') + '</div>' +
+    '<pre id="utmTxt" class="utm-txt"></pre><button class="btn" type="button" id="utmCp">Copiar parâmetros</button><p class="dica" id="utmOnde"></p></div>';
+}
+function ligaUtm() {
+  function mostra(k) { $('#utmTxt').textContent = UTM[k].txt; $('#utmOnde').innerHTML = UTM[k].onde; $('#utmCp').dataset.u = k; document.querySelectorAll('#utmAbas button').forEach(function (b) { b.classList.toggle('on', b.dataset.u === k); }); }
+  document.querySelectorAll('#utmAbas button').forEach(function (b) { b.onclick = function () { mostra(b.dataset.u); }; });
+  $('#utmCp').onclick = function () { navigator.clipboard.writeText(UTM[this.dataset.u].txt).then(function () { toast('Parâmetros copiados'); }); };
+  mostra('meta');
+}
+
+/* ===== tema claro e escuro ===== */
+function temaSalvo() { return localStorage.getItem('tp_tema') || 'escuro'; }
+function aplicaTema(t) {
+  if (t) localStorage.setItem('tp_tema', t); t = temaSalvo();
+  var real = t === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'escuro') : t;
+  document.documentElement.dataset.tema = real;
+  var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = real === 'claro' ? '#f4f5f8' : '#0b0c10';
+}
+aplicaTema();
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { if (temaSalvo() === 'auto') aplicaTema(); });
+function seletorTema() {
+  return '<div class="tema-sel" id="temaSel">' + [['escuro', 'Escuro'], ['claro', 'Claro'], ['auto', 'Automático']].map(function (t) { return '<button type="button" data-t="' + t[0] + '"' + (temaSalvo() === t[0] ? ' class="on"' : '') + '>' + t[1] + '</button>'; }).join('') + '</div>';
+}
+function ligaTema(raiz) { (raiz || document).querySelectorAll('.tema-sel button').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); aplicaTema(b.dataset.t); document.querySelectorAll('.tema-sel button').forEach(function (x) { x.classList.toggle('on', x.dataset.t === b.dataset.t); }); }; }); }
+
+/* ===== bolinha da conta no canto superior ===== */
+function avatar(tam) {
+  var p = perfil(), ini = (p.nome || p.email || '?').trim().charAt(0).toUpperCase();
+  return p.foto ? '<img src="' + esc(p.foto) + '" alt="" style="width:' + tam + 'px;height:' + tam + 'px;border-radius:50%;object-fit:cover;display:block">' : ini;
+}
+function montaMenuConta() {
+  var p = perfil(), pl = PLANOS.find(function (x) { return x.codigo === p.plano; }) || {};
+  var el = $('#ini'); el.innerHTML = avatar(36); el.classList.toggle('com-foto', !!p.foto);
+  $('#menuConta').innerHTML = '<div class="mc-topo"><div class="perfil grande">' + avatar(48) + '</div><div><b>' + esc(p.nome || 'Sua conta') + '</b><small>' + esc(p.email || '') + '</small><span class="mc-plano">' + esc(p.plano === 'ilimitado' ? 'Ilimitado' : (pl.nome || p.plano || '')) + '</span></div></div>' +
+    '<a href="#/conta" class="mc-item">Meus dados e foto</a><a href="#/conta/senha" class="mc-item">Trocar senha</a><a href="#/planos" class="mc-item">Plano e assinatura</a>' +
+    '<div class="mc-rot">Aparência</div>' + seletorTema() + '<a class="mc-item sair" onclick="sair()">Sair da conta</a>';
+  ligaTema($('#menuConta'));
+}
+document.addEventListener('click', function (e) {
+  var m = $('#menuConta'); if (!m) return;
+  if (e.target.closest('#ini')) { m.classList.toggle('on'); return; }
+  if (!e.target.closest('#menuConta') || e.target.closest('a')) m.classList.remove('on');
+});
+
+function redimensiona(arquivo, lado) {
+  return new Promise(function (ok, erro) {
+    var img = new Image(); img.onload = function () { var c = document.createElement('canvas'), s = Math.min(img.width, img.height); c.width = c.height = lado;
+      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, lado, lado); c.toBlob(ok, 'image/jpeg', .9); };
+    img.onerror = function () { erro(new Error('Não consegui abrir essa imagem.')); }; img.src = URL.createObjectURL(arquivo);
+  });
+}
+function telaConta(sub) {
   var p = perfil(), pl = PLANOS.find(function (x) { return x.codigo === p.plano; }) || {};
   var st = { teste: emTeste() ? 'Teste grátis (' + CONTA.dias_teste + ' dias restantes)' : 'Teste encerrado', ativa: 'Ativa', atrasada: 'Pagamento pendente', cancelada: 'Cancelada' }[p.assinatura];
-  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Minha conta</h1></div></div><div class="dois"><div class="cartao"><h3>Dados</h3>' +
-    '<table><tr><td>Nome</td><td>' + esc(p.nome) + '</td></tr><tr><td>E-mail</td><td>' + esc(p.email) + '</td></tr><tr><td>Plano</td><td>' + esc(pl.nome || p.plano) + '</td></tr>' +
-    '<tr><td>Situação</td><td>' + st + '</td></tr>' + (p.pago_ate ? '<tr><td>Pago até</td><td>' + new Date(p.pago_ate).toLocaleDateString('pt-BR') + '</td></tr>' : '') +
-    '<tr><td>Plays neste mês</td><td>' + mil(CONTA.plays_mes) + ' de ' + mil(pl.plays_mes) + '</td></tr><tr><td>Plays válidos (placa)</td><td>' + mil(CONTA.plays_validos) + '</td></tr></table></div>' +
-    '<div class="cartao"><h3>Trocar senha</h3><div class="aviso" id="av"></div><form id="fs"><div class="campo"><label>Senha nova</label><input type="password" name="senha" minlength="6" required autocomplete="new-password"></div><button class="btn" type="submit">Salvar senha</button></form>' +
-    '<p class="dica" style="margin-top:20px">Para cancelar a assinatura, fale com o suporte ou cancele pelo e-mail de compra da Wiven.</p><button class="btn sec" onclick="sair()">Sair da conta</button></div></div>';
+  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Minha conta</h1><p class="sub">Seus dados, sua foto, sua senha e a aparência do painel.</p></div></div>' +
+    '<div class="conta-grade"><div class="cartao"><h3>Foto de perfil</h3><div class="foto-linha"><div class="perfil enorme" id="fotoGrande">' + avatar(96) + '</div><div><label class="btn sec" style="width:auto;cursor:pointer">Escolher foto<input type="file" id="arqFoto" accept="image/jpeg,image/png,image/webp" hidden></label>' +
+    (p.foto ? ' <button class="btn sec" type="button" id="tiraFoto" style="width:auto">Remover</button>' : '') + '<p class="dica">JPG ou PNG. A gente recorta em quadrado.</p></div></div>' +
+    '<h3 style="margin-top:24px">Dados pessoais</h3><div class="aviso" id="avD"></div><form id="fd"><div class="campo"><label>Nome</label><input name="nome" value="' + esc(p.nome || '') + '" required></div>' +
+    '<div class="campo"><label>E-mail</label><input value="' + esc(p.email || '') + '" disabled><small>É o e-mail de acesso e o que libera o plano na compra.</small></div>' +
+    '<div class="campo"><label>WhatsApp</label><input name="telefone" value="' + esc(p.telefone || '') + '" placeholder="(11) 90000-0000"></div>' +
+    '<div class="campo"><label>Empresa ou marca</label><input name="empresa" value="' + esc(p.empresa || '') + '"></div><button class="btn" type="submit" style="width:auto">Salvar dados</button></form></div>' +
+    '<div class="grade"><div class="cartao" id="blocoSenha"><h3>Trocar senha</h3><div class="aviso" id="av"></div><form id="fs"><div class="campo"><label>Senha nova</label><input type="password" name="senha" minlength="6" required autocomplete="new-password"></div><button class="btn" type="submit" style="width:auto">Salvar senha</button></form></div>' +
+    '<div class="cartao"><h3>Aparência</h3><p class="dica" style="margin-top:0">Vale para este aparelho. No automático segue o tema do seu celular ou computador.</p>' + seletorTema() + '</div>' +
+    '<div class="cartao"><h3>Plano</h3><table><tr><td>Plano</td><td>' + esc(p.plano === 'ilimitado' ? 'Ilimitado' : (pl.nome || p.plano)) + '</td></tr><tr><td>Situação</td><td>' + st + '</td></tr>' + (p.pago_ate && p.plano !== 'ilimitado' ? '<tr><td>Pago até</td><td>' + new Date(p.pago_ate).toLocaleDateString('pt-BR') + '</td></tr>' : '') +
+    '<tr><td>Plays neste mês</td><td>' + mil(CONTA.plays_mes) + (p.plano === 'ilimitado' ? '' : ' de ' + mil(pl.plays_mes)) + '</td></tr></table><p class="dica">Para cancelar a assinatura, fale com o suporte ou cancele pelo e-mail de compra da Wiven.</p><button class="btn sec" style="width:auto" onclick="sair()">Sair da conta</button></div></div></div>';
+  ligaTema($('#tela'));
+  if (sub === 'senha') setTimeout(function () { $('#blocoSenha').scrollIntoView({ behavior: 'smooth' }); $('#fs [name=senha]').focus(); }, 50);
+  function salva(campos, idAviso, msg) {
+    var dados = Object.assign({ nome: p.nome, telefone: p.telefone || '', empresa: p.empresa || '', foto: null }, campos);
+    return sb.rpc('tp_atualizar_perfil', { p_nome: dados.nome, p_telefone: dados.telefone, p_empresa: dados.empresa, p_foto: dados.foto }).then(function (r) {
+      if (r.error) return aviso(idAviso, traduz(r.error.message));
+      Object.assign(p, campos); if (campos.foto === '') p.foto = null; montaMenuConta(); toast(msg); telaConta();
+    });
+  }
+  $('#fd').onsubmit = function (ev) { ev.preventDefault(); var d = Object.fromEntries(new FormData(ev.target)); salva({ nome: d.nome.trim(), telefone: d.telefone, empresa: d.empresa }, '#avD', 'Dados salvos'); };
+  $('#arqFoto').onchange = function () { var a = this.files[0]; if (!a) return; toast('Enviando foto…');
+    redimensiona(a, 320).then(function (b) { return enviaArquivo(b, 'foto.jpg'); }).then(function (u) { return salva({ foto: u }, '#avD', 'Foto atualizada'); }).catch(function (e) { aviso('#avD', e.message); }); };
+  if ($('#tiraFoto')) $('#tiraFoto').onclick = function () { salva({ foto: '' }, '#avD', 'Foto removida'); };
   $('#fs').onsubmit = function (ev) { ev.preventDefault(); sb.auth.updateUser({ password: new FormData(ev.target).get('senha') }).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); aviso('#av', 'Senha trocada.', 'ok'); ev.target.reset(); }); };
 }
 
