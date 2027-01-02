@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>TurboPlay · Painel</title><meta name="theme-color" content="#0b0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../marca/simbolo.svg"><link rel="apple-touch-icon" href="../marca/apple-touch-icon.png">
+<style>
+:root{--bg:#0b0c10;--painel:#13151b;--painel2:#191c24;--linha:#252935;--texto:#eef0f5;--suave:#8b91a1;--fraco:#5c6273;--lar:#c6ff3d;--ama:#e9ffb0;--verde:#2fd08a;--roxo:#9b7bff;--r:16px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--texto);font:15px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(closest-side,rgba(198,255,61,.10),transparent 70%);pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+/* lateral */
+aside{border-right:1px solid var(--linha);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;background:rgba(11,12,16,.7);backdrop-filter:blur(8px)}
+.marca{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}
+.marca img{width:42px;height:42px;flex:none}
+.marca b{font:800 20px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.marca small{display:block;font:700 10px/1 Figtree;letter-spacing:.24em;color:var(--suave);margin-top:4px}
+.menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--suave);font-weight:600;font-size:14px;transition:.15s}
+.menu a svg{width:18px;height:18px;flex:none}
+.menu a:hover{background:var(--painel);color:var(--texto)}
+.menu a.on{background:linear-gradient(90deg,rgba(198,255,61,.16),rgba(198,255,61,.02));color:var(--texto);box-shadow:inset 2px 0 0 var(--lar)}
+.menu a .em{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--painel2);color:var(--fraco);padding:2px 7px;border-radius:99px}
+.rodape-lat{margin-top:auto;font-size:12px;color:var(--fraco);padding:10px 12px}
+/* topo */
+.conteudo{min-width:0}
+.topo{display:flex;align-items:center;gap:18px;justify-content:flex-end;padding:16px 32px;border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5;background:rgba(11,12,16,.82);backdrop-filter:blur(10px)}
+.premio{display:flex;align-items:center;gap:12px;background:var(--painel);border:1px solid var(--linha);border-radius:999px;padding:7px 16px 7px 10px;cursor:pointer;min-width:300px}
+.premio .ic{width:30px;height:38px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px #2b303b,0 4px 12px rgba(198,255,61,.18);margin:-4px 0;transition:transform .2s}.premio:hover .ic{transform:scale(1.12) rotate(-3deg)}
+.premio .tx{flex:1;font-size:12px;color:var(--suave)}.premio .tx b{color:var(--texto);font-size:13px}
+.premio .bar{height:5px;background:var(--painel2);border-radius:9px;margin-top:4px;overflow:hidden}.premio .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lar),var(--ama));border-radius:9px}
+.perfil{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2a2f3c,#1a1d25);border:1px solid var(--linha);display:grid;place-items:center;font-weight:700;font-size:14px}
+main{padding:28px 32px 60px;max-width:1280px}
+h1{font:800 30px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0}
+.sub{color:var(--suave);margin:6px 0 0}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.abas{display:flex;gap:4px;background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:4px}
+.abas button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:13px;color:var(--suave);cursor:pointer}
+.abas button.on{background:var(--painel2);color:var(--texto);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.btn{border:0;background:var(--lar);color:#0b0c10;font-weight:700;padding:10px 18px;border-radius:12px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.btn.sec{background:var(--painel2);color:var(--texto);border:1px solid var(--linha)}
+.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:var(--r);padding:20px}
+.cartao h3{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.grade{display:grid;gap:16px}
+/* lista de vídeos */
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.video{background:var(--painel);border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;transition:.2s;cursor:pointer;animation:sobe .5s both}
+.video:hover{transform:translateY(-3px);border-color:#3a3f4d;box-shadow:0 18px 40px -20px rgba(198,255,61,.35)}
+.video .capa{aspect-ratio:16/9;background:#000 center/cover;position:relative}
+.video .capa:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75))}
+.video .dur{position:absolute;right:10px;bottom:10px;z-index:1;font-size:12px;font-weight:700;background:rgba(0,0,0,.7);padding:2px 8px;border-radius:6px}
+.video .ao{position:absolute;left:10px;top:10px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.05em;background:rgba(47,208,138,.16);color:var(--verde);padding:3px 9px;border-radius:99px;border:1px solid rgba(47,208,138,.3)}
+.video .corpo{padding:14px 16px 16px}.video b{font-size:16px}.video .of{color:var(--suave);font-size:13px}
+.video .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.video .nums div{background:var(--painel2);border-radius:10px;padding:8px 10px}.video .nums small{display:block;color:var(--fraco);font-size:11px;font-weight:600}.video .nums strong{font:800 18px "Bricolage Grotesque"}
+.novo{border:1.5px dashed var(--linha);border-radius:var(--r);display:grid;place-items:center;text-align:center;padding:30px;color:var(--suave);min-height:280px;cursor:pointer;transition:.2s}
+.novo:hover{border-color:var(--lar);color:var(--texto)}.novo .mais{width:52px;height:52px;border-radius:50%;background:var(--painel2);display:grid;place-items:center;font-size:28px;margin:0 auto 10px;color:var(--lar)}
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--painel);border:1px solid var(--linha);border-radius:var(--r);padding:16px 18px;animation:sobe .5s both}
+.kpi small{color:var(--suave);font-weight:600;font-size:12px;display:flex;gap:6px;align-items:center}
+.kpi strong{display:block;font:800 30px/1.15 "Bricolage Grotesque";margin-top:6px;letter-spacing:-.02em}
+.kpi em{font-style:normal;font-size:12px;color:var(--fraco)}
+.kpi.forte{background:linear-gradient(160deg,rgba(198,255,61,.18),var(--painel) 60%);border-color:rgba(198,255,61,.35)}
+.kpi.forte strong{color:var(--ama)}
+.dois{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+@media(max-width:1000px){.dois{grid-template-columns:1fr}}
+.funil{display:grid;gap:10px}.etapa .linha{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}.etapa .linha b{font-variant-numeric:tabular-nums}
+.etapa .trilho{height:10px;background:var(--painel2);border-radius:9px;overflow:hidden}.etapa .trilho i{display:block;height:100%;border-radius:9px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+svg text{font:12px Figtree,sans-serif;fill:var(--fraco)}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--suave);margin-top:8px}.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:11px 10px;border-bottom:1px solid var(--linha);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{color:var(--fraco);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+tr:last-child td{border-bottom:0}
+.vazio{color:var(--fraco);text-align:center;padding:26px 0}
+.dica{font-size:13px;color:var(--fraco);margin:10px 0 0}
+.volta{color:var(--suave);font-size:13px;font-weight:600;display:inline-flex;gap:6px;margin-bottom:10px}.volta:hover{color:var(--texto)}
+pre{background:#0a0b0e;border:1px solid var(--linha);border-radius:12px;padding:16px;overflow:auto;font:13px/1.6 ui-monospace,Consolas,monospace;color:#d7dbe6;margin:0}
+.copiar{float:right;margin:-4px 0 8px}
+/* premiações */
+.jornada{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--linha);background:radial-gradient(ellipse at 50% 120%,rgba(198,255,61,.16),transparent 55%),radial-gradient(ellipse at 80% -10%,rgba(155,123,255,.12),transparent 50%),linear-gradient(180deg,#07080b,#0d1013 70%,#0a0c0f);margin-bottom:22px}
+.jornada .ceu{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20px 30px,#fff8,transparent),radial-gradient(1px 1px at 140px 80px,#fff6,transparent),radial-gradient(1.5px 1.5px at 260px 40px,#fff9,transparent),radial-gradient(1px 1px at 380px 120px,#fff5,transparent),radial-gradient(1px 1px at 90px 160px,#fff4,transparent);background-size:420px 200px;opacity:.7}
+.jornada .bgimg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.55}
+.jornada .tit{position:absolute;left:28px;top:22px;z-index:3}.jornada .tit h2{margin:0;font:800 26px "Bricolage Grotesque"}.jornada .tit p{margin:4px 0 0;color:var(--suave);font-size:14px}
+.jornada svg.mapa{position:relative;z-index:2;display:block;width:100%;height:auto}
+.no{cursor:pointer}.no image{transition:transform .25s;transform-box:fill-box;transform-origin:center bottom}.no:hover image{transform:scale(1.08)}
+.no .rot rect{fill:rgba(12,14,18,.88);stroke:#2b303b}.no.ok .rot rect{stroke:rgba(198,255,61,.6)}.no.prox .rot rect{stroke:#c6ff3d;stroke-width:2}
+.no text{font-family:Figtree,sans-serif;text-anchor:middle}.no .t1{fill:#fff;font-weight:700;font-size:15px}.no .t2{fill:#8b91a1;font-size:12px;font-weight:600}
+.no.bloq image{filter:grayscale(.85) brightness(.6)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}.modal .caixa{background:var(--painel);border:1px solid var(--linha);border-radius:20px;max-width:760px;width:100%;display:grid;grid-template-columns:300px 1fr;overflow:hidden}
+.modal img{width:100%;height:100%;object-fit:cover;background:#000}.modal .info{padding:26px}.modal h3{margin:0;font:800 26px "Bricolage Grotesque"}.modal .fx{color:var(--lar);font-weight:700;font-size:13px;letter-spacing:.06em}
+.modal .fechar{float:right;background:var(--painel2);border:0;border-radius:10px;width:34px;height:34px;cursor:pointer;color:var(--texto)}
+@media(max-width:700px){.modal .caixa{grid-template-columns:1fr}.modal img{max-height:320px;object-fit:contain}}
+.trilha{position:relative;display:grid;gap:14px;padding-left:46px;max-width:860px}
+.trilha:before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:4px;border-radius:4px;background:var(--painel2)}
+.trilha .enche{position:absolute;left:21px;top:20px;width:4px;border-radius:4px;background:linear-gradient(180deg,var(--lar),rgba(198,255,61,.4));box-shadow:0 0 14px rgba(198,255,61,.5)}
+.passo{position:relative;background:var(--painel);border:1px solid var(--linha);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;animation:sobe .5s both}
+.passo .pino{position:absolute;left:-36px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--bg);border:3px solid var(--painel2)}
+.passo.ok .pino{background:var(--lar);border-color:var(--lar);box-shadow:0 0 0 5px rgba(198,255,61,.15)}
+.passo.prox .pino{border-color:var(--lar);animation:pulsa 1.6s infinite}
+.passo .med{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--painel2);filter:grayscale(1);opacity:.55}
+.passo.ok .med,.passo.prox .med{filter:none;opacity:1}.passo.ok .med{background:rgba(198,255,61,.14)}
+.passo b{font:800 19px "Bricolage Grotesque"}.passo .meta{color:var(--lar);font-weight:700;font-size:13px;letter-spacing:.04em}
+.passo p{margin:2px 0 0;color:var(--suave);font-size:14px}.passo small{display:block;color:var(--ama);font-size:12px;margin-top:4px}
+.passo .est{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--painel2);color:var(--fraco);white-space:nowrap}
+.passo.ok .est{background:rgba(198,255,61,.15);color:var(--lar)}.passo.prox .est{background:var(--lar);color:#0b0c10}
+.passo.prox{border-color:rgba(198,255,61,.45);background:linear-gradient(100deg,rgba(198,255,61,.08),var(--painel) 55%)}
+.passo .barra{grid-column:2/4;height:6px;background:var(--painel2);border-radius:9px;overflow:hidden}.passo .barra i{display:block;height:100%;background:var(--lar)}
+.resumo{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(198,255,61,.5)}50%{box-shadow:0 0 0 8px rgba(198,255,61,0)}}
+.campo{display:grid;gap:6px;margin-bottom:14px}.campo label{font-size:13px;font-weight:600;color:var(--suave)}
+.campo input{background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;color:var(--texto);font:inherit}
+#tip{position:fixed;pointer-events:none;background:#000;border:1px solid var(--linha);color:#fff;font-size:13px;padding:7px 10px;border-radius:9px;display:none;z-index:20}
+@keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kpi:nth-child(2){animation-delay:.05s}.kpi:nth-child(3){animation-delay:.1s}.kpi:nth-child(4){animation-delay:.15s}.kpi:nth-child(5){animation-delay:.2s}.kpi:nth-child(6){animation-delay:.25s}
+@media(max-width:820px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:12px}.marca{padding:4px 10px}.menu{display:flex;flex-wrap:wrap}.rodape-lat{display:none}.premio{min-width:0;flex:1}main,.topo{padding-left:16px;padding-right:16px}}
+
+/* ===== login ===== */
+.entrada{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.entrada .lado{padding:56px 64px;display:flex;flex-direction:column;justify-content:center;gap:26px;border-right:1px solid var(--linha);background:radial-gradient(ellipse at 10% 110%,rgba(198,255,61,.14),transparent 55%)}
+.entrada .lado h1{font-size:clamp(34px,3.4vw,48px);line-height:1.02;max-width:560px}.entrada .lado h1 em{font-style:normal;color:var(--lar)}
+.entrada .lado p.sub{font-size:17px;max-width:520px}
+.entrada .lista{display:grid;gap:12px;margin:0;padding:0;list-style:none;max-width:520px}
+.entrada .lista li{display:flex;gap:12px;align-items:flex-start;color:var(--suave)}.entrada .lista li b{color:var(--texto)}
+.entrada .lista li i{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(198,255,61,.14);color:var(--lar);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;margin-top:1px}
+.entrada .placas{display:flex;gap:10px;align-items:flex-end}.entrada .placas img{width:54px;border-radius:6px;box-shadow:0 10px 30px -10px rgba(198,255,61,.5);transition:.3s}.entrada .placas img:nth-child(2){width:64px}.entrada .placas img:nth-child(3){width:76px}
+.entrada .placas img:hover{transform:translateY(-6px) rotate(-3deg)}
+.entrada .placas span{font-size:13px;color:var(--fraco);margin-left:8px;max-width:200px}
+.entrada .form{display:grid;place-items:center;padding:40px 24px}
+.caixa-login{width:100%;max-width:410px;background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:30px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8);animation:sobe .5s both}
+.caixa-login h2{margin:0 0 4px;font:800 26px "Bricolage Grotesque"}.caixa-login .sub{margin:0 0 22px;font-size:14px}
+.caixa-login .btn{width:100%;justify-content:center;padding:13px;font-size:15px;margin-top:4px}
+.caixa-login .links{display:flex;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--suave)}.caixa-login .links a{cursor:pointer}.caixa-login .links a:hover{color:var(--lar)}
+.selo-teste{display:inline-flex;gap:8px;align-items:center;background:rgba(198,255,61,.1);border:1px solid rgba(198,255,61,.3);color:var(--ama);font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;margin-bottom:14px}
+.aviso{font-size:13px;padding:10px 12px;border-radius:10px;margin-bottom:12px;display:none}.aviso.on{display:block}
+.aviso.erro{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.3);color:#ffb3b3}.aviso.ok{background:rgba(47,208,138,.1);border:1px solid rgba(47,208,138,.3);color:#9ff0c9}
+.campo select,.campo textarea{background:var(--painel2);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;color:var(--texto);font:inherit}
+.campo input:focus,.campo select:focus{outline:0;border-color:var(--lar);box-shadow:0 0 0 3px rgba(198,255,61,.15)}
+.campo small{color:var(--fraco);font-size:12px}
+@media(max-width:900px){.entrada{grid-template-columns:1fr}.entrada .form{order:-1;padding:22px 16px 8px}.entrada .lista{display:none}.entrada .lado{padding:32px 22px;border-right:0;border-bottom:1px solid var(--linha)}.entrada .lado h1{font-size:32px}}
+/* ===== faixa do teste ===== */
+.faixa{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(100deg,rgba(198,255,61,.14),rgba(155,123,255,.08));border:1px solid rgba(198,255,61,.3);border-radius:var(--r);padding:14px 18px;margin-bottom:22px}
+.faixa b{font-size:15px}.faixa span{color:var(--suave);font-size:13px;display:block}
+.faixa.fim{background:linear-gradient(100deg,rgba(255,90,90,.16),rgba(255,90,90,.04));border-color:rgba(255,90,90,.35)}
+.medidor{height:6px;background:var(--painel2);border-radius:9px;overflow:hidden;margin-top:6px;max-width:320px}.medidor i{display:block;height:100%;background:var(--lar)}
+.chip{font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:99px;background:var(--painel2);color:var(--suave);border:1px solid var(--linha);white-space:nowrap}
+.chip.pago{background:rgba(198,255,61,.14);color:var(--lar);border-color:rgba(198,255,61,.35)}
+/* ===== planos ===== */
+.planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:stretch}
+.plano{position:relative;background:var(--painel);border:1px solid var(--linha);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;animation:sobe .5s both}
+.plano.destaque{border-color:rgba(198,255,61,.55);background:linear-gradient(170deg,rgba(198,255,61,.12),var(--painel) 45%);box-shadow:0 30px 60px -30px rgba(198,255,61,.35)}
+.plano .tag{position:absolute;top:-11px;left:24px;background:var(--lar);color:#0b0c10;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:99px}
+.plano h3{margin:0;font:800 22px "Bricolage Grotesque"}.plano .para{color:var(--suave);font-size:13px;margin-top:-8px}
+.plano .preco{font:800 40px/1 "Bricolage Grotesque";letter-spacing:-.03em}.plano .preco small{font:600 14px Figtree;color:var(--suave);letter-spacing:0}
+.plano .vt{font-size:12px;color:var(--fraco)}.plano .vt s{color:var(--suave)}
+.plano ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px;flex:1}
+.plano li{display:flex;gap:9px}.plano li:before{content:"✓";color:var(--lar);font-weight:800}
+.plano li.nao{color:var(--fraco)}.plano li.nao:before{content:"–";color:var(--fraco)}
+.plano .btn{justify-content:center}.plano .atual{text-align:center;font-size:13px;font-weight:700;color:var(--lar);padding:10px;border:1px dashed rgba(198,255,61,.4);border-radius:12px}
+.formas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;color:var(--fraco);font-size:13px;align-items:center}.formas span{background:var(--painel);border:1px solid var(--linha);padding:5px 10px;border-radius:8px;color:var(--suave)}
+/* ===== regras da plaquinha ===== */
+.regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.regra{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--suave)}.regra b{display:block;color:var(--texto);font-size:14px;margin-bottom:3px}
+/* ===== parabéns ===== */
+.festa{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.festa.on{display:flex}
+.festa .palco{position:relative;max-width:520px;text-align:center;animation:surge .7s cubic-bezier(.2,.9,.3,1.3) both}
+.festa img{width:min(300px,70vw);border-radius:10px;box-shadow:0 0 0 1px #2b303b,0 30px 90px rgba(198,255,61,.45);animation:gira 5s ease-in-out infinite}
+.festa h2{font:800 34px/1.1 "Bricolage Grotesque";margin:22px 0 8px}.festa h2 em{font-style:normal;color:var(--lar)}
+.festa p{color:var(--suave);margin:0 0 20px}
+.confete{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes surge{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes gira{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+/* ===== diversos ===== */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--lar);color:#0b0c10;font-weight:700;padding:10px 18px;border-radius:12px;z-index:50;display:none}
+.form-video{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-width:860px}.form-video .cheio{grid-column:1/3}
+@media(max-width:700px){.form-video{grid-template-columns:1fr}.form-video .cheio{grid-column:auto}}
+.tipos{display:flex;gap:10px;flex-wrap:wrap}.tipos label{display:flex;gap:8px;align-items:center;background:var(--painel2);border:1px solid var(--linha);padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px}
+.tipos label:has(input:checked){border-color:var(--lar);background:rgba(198,255,61,.08)}.tipos label.off{opacity:.45;cursor:not-allowed}
+.tipos input{accent-color:#c6ff3d}
+.previa{margin-top:10px;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:420px;display:none}.previa video{width:100%;height:100%;object-fit:cover}
+.adm td{font-size:13px}
+.menu a.sair{margin-top:6px}
+</style></head><body>
+<div id="raiz"><p class="vazio" style="padding-top:40vh">Carregando…</p></div>
+<div class="festa" id="festa"></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+/* ===== TurboPlay SaaS: login, planos, plaquinha, vídeos ===== */
+var sb = window.supabase.createClient(TP_SUPABASE.url, TP_SUPABASE.chavePublica);
+var $ = function (s) { return document.querySelector(s); };
+var CONTA = null, PLANOS = [], VIDEOS = [], MET = null, dias = 7, iniciou = false, recuperando = false;
+var PLAYER_URL = 'https://turboplayvsl.github.io/app/tp-player.js';
+var NIVEIS = [
+  { n: 'Iniciado', meta: 10000, metal: 'Prata', img: '01_10mil_iniciado_prata' },
+  { n: 'Observador', meta: 50000, metal: 'Bronze', img: '02_50mil_observador_bronze' },
+  { n: 'Vigilante', meta: 100000, metal: 'Ouro', img: '03_100mil_vigilante_ouro' },
+  { n: 'Guardião', meta: 200000, metal: 'Ouro rosé', img: '04_200mil_guardiao_rose' },
+  { n: 'Arquiteto', meta: 400000, metal: 'Platina', img: '05_400mil_arquiteto_platina' },
+  { n: 'Grão-Mestre', meta: 500000, metal: 'Black', img: '06_500mil_graomestre_black' },
+  { n: 'O Olho que Tudo Vê', meta: 1000000, metal: 'Diamante', img: '07_1milhao_olho_diamante' }];
+function placa(n, g) { return '../marca/placas/' + (g ? 'grande_' : 'mini_') + 'placa_' + n.img + '.jpg'; }
+var BENEF = {
+  start: { para: 'Para quem está começando a vender com VSL', vt: 97, itens: ['8.000 plays por mês', '3 vídeos', '1 quiz medido tela a tela', 'Retenção segundo a segundo', 'Botão de compra no segundo certo', 'Resultado por anúncio', 'Plaquinhas de 10 mil a 1 milhão'], nao: ['Teste A/B de capa', 'Usuários extras'] },
+  pro: { para: 'Para quem já escala tráfego todo dia', vt: 297, itens: ['30.000 plays por mês', 'Vídeos ilimitados', '5 quizzes medidos tela a tela', 'Medição dos áudios', 'Teste A/B de capa', '3 usuários na conta', 'Tudo do Start'], nao: [] },
+  scale: { para: 'Para operação grande e agência', vt: 597, itens: ['60.000 plays por mês', 'Tudo ilimitado', '10 usuários na conta', 'Suporte prioritário no WhatsApp', 'Domínio próprio no player', 'Tudo do Pro'], nao: [] }
+};
+function mil(n) { return (n || 0).toLocaleString('pt-BR'); }
+function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
+function mmss(s) { s = Math.round(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function toast(t) { var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(function () { e.style.display = 'none'; }, 2600); }
+function aviso(id, t, tipo) { var e = $(id); e.className = 'aviso on ' + (tipo || 'erro'); e.textContent = t; }
+function traduz(m) {
+  m = String(m || '');
+  if (/Invalid login/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/not confirmed/i.test(m)) return 'Confirme seu e-mail antes de entrar (veja a caixa de entrada e o spam).';
+  if (/already registered|already exists/i.test(m)) return 'Este e-mail já tem conta. Use "Entrar" ou "Esqueci minha senha".';
+  if (/at least 6|Password should/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
+  if (/rate limit|too many/i.test(m)) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
+  if (/valid email|invalid format/i.test(m)) return 'Digite um e-mail válido.';
+  return m || 'Algo deu errado. Tente de novo.';
+}
+
+/* ===== telas de entrada ===== */
+function telaEntrada(modo) {
+  document.body.className = '';
+  var pl = NIVEIS.slice(0, 3).map(function (n) { return '<img src="' + placa(n) + '" alt="Placa ' + n.n + '">'; }).join('');
+  var f = {
+    entrar: '<h2>Entrar</h2><p class="sub">Acesse o painel da sua VSL.</p><div class="aviso" id="av"></div>' +
+      '<form id="fm"><div class="campo"><label>E-mail</label><input type="email" name="email" required autocomplete="email"></div>' +
+      '<div class="campo"><label>Senha</label><input type="password" name="senha" required autocomplete="current-password"></div>' +
+      '<button class="btn" type="submit">Entrar no painel</button></form>' +
+      '<div class="links"><a data-m="esqueci">Esqueci minha senha</a><a data-m="criar">Criar conta grátis</a></div>',
+    criar: '<span class="selo-teste">7 DIAS GRÁTIS · SEM CARTÃO</span><h2>Criar sua conta</h2><p class="sub">Comece a medir sua VSL em 2 minutos.</p><div class="aviso" id="av"></div>' +
+      '<form id="fm"><div class="campo"><label>Seu nome</label><input name="nome" required autocomplete="name"></div>' +
+      '<div class="campo"><label>E-mail</label><input type="email" name="email" required autocomplete="email"><small>Use o mesmo e-mail na hora de assinar.</small></div>' +
+      '<div class="campo"><label>Crie uma senha</label><input type="password" name="senha" required minlength="6" autocomplete="new-password"></div>' +
+      '<button class="btn" type="submit">Começar meu teste grátis</button></form>' +
+      '<div class="links"><a data-m="entrar">Já tenho conta</a></div>',
+    esqueci: '<h2>Esqueci minha senha</h2><p class="sub">Mandamos um link para você criar uma senha nova.</p><div class="aviso" id="av"></div>' +
+      '<form id="fm"><div class="campo"><label>E-mail da conta</label><input type="email" name="email" required autocomplete="email"></div>' +
+      '<button class="btn" type="submit">Enviar link</button></form><div class="links"><a data-m="entrar">Voltar para entrar</a></div>',
+    nova: '<h2>Crie sua senha nova</h2><p class="sub">Depois disso você já entra no painel.</p><div class="aviso" id="av"></div>' +
+      '<form id="fm"><div class="campo"><label>Senha nova</label><input type="password" name="senha" required minlength="6" autocomplete="new-password"></div>' +
+      '<button class="btn" type="submit">Salvar senha</button></form>'
+  }[modo || 'entrar'];
+  document.getElementById('raiz').innerHTML =
+    '<div class="entrada"><div class="lado"><a class="marca" style="padding:0"><img src="../marca/turboplay_simbolo.svg" alt="" width="46" height="46"><div><b>TurboPlay</b><small>VSL</small></div></a>' +
+    '<h1>Sua VSL mostrando <em>onde o dinheiro vaza</em>, segundo a segundo.</h1>' +
+    '<p class="sub">Player próprio que prende a pessoa até a oferta, com métrica de vídeo, quiz e áudio num painel só. Pela metade do preço da concorrência.</p>' +
+    '<ul class="lista"><li><i>1</i><span><b>Retenção real:</b> veja o segundo exato em que as pessoas saem.</span></li>' +
+    '<li><i>2</i><span><b>Quiz medido tela a tela:</b> descubra a pergunta que derruba seu funil.</span></li>' +
+    '<li><i>3</i><span><b>Resultado por anúncio:</b> qual criativo traz gente que chega na oferta.</span></li>' +
+    '<li><i>4</i><span><b>Botão no segundo certo:</b> a oferta aparece quando o vídeo manda.</span></li></ul>' +
+    '<div class="placas">' + pl + '<span>Bata 10 mil plays vindos de anúncio e ganhe a sua placa em casa.</span></div></div>' +
+    '<div class="form"><div class="caixa-login">' + f + '</div></div></div>';
+  document.querySelectorAll('[data-m]').forEach(function (a) { a.onclick = function () { telaEntrada(a.dataset.m); }; });
+  var fm = $('#fm'); if (!fm) return;
+  fm.onsubmit = function (ev) {
+    ev.preventDefault(); var d = Object.fromEntries(new FormData(fm)), b = fm.querySelector('button'); b.disabled = true; b.style.opacity = .6;
+    var volta = location.origin + location.pathname, fim = function () { b.disabled = false; b.style.opacity = 1; };
+    var p;
+    if (modo === 'criar') p = sb.auth.signUp({ email: d.email.trim(), password: d.senha, options: { data: { nome: d.nome.trim() }, emailRedirectTo: volta } }).then(function (r) {
+      if (r.error) throw r.error;
+      if (!r.data.session) { aviso('#av', 'Conta criada! Abra o e-mail que mandamos para ' + d.email + ' e clique no link para ativar (veja o spam também).', 'ok'); fm.reset(); }
+    });
+    else if (modo === 'esqueci') p = sb.auth.resetPasswordForEmail(d.email.trim(), { redirectTo: volta }).then(function (r) {
+      if (r.error) throw r.error; aviso('#av', 'Pronto! Se existir conta com esse e-mail, o link chega em instantes.', 'ok');
+    });
+    else if (modo === 'nova') p = sb.auth.updateUser({ password: d.senha }).then(function (r) {
+      if (r.error) throw r.error; recuperando = false; history.replaceState(null, '', location.pathname); toast('Senha salva'); abreApp();
+    });
+    else p = sb.auth.signInWithPassword({ email: d.email.trim(), password: d.senha }).then(function (r) { if (r.error) throw r.error; });
+    p.catch(function (e) { aviso('#av', traduz(e.message)); }).then(fim);
+  };
+}
+
+/* ===== app ===== */
+function carrega() {
+  return Promise.all([
+    sb.rpc('tp_minha_conta'),
+    sb.from('planos').select('*').order('ordem'),
+    sb.from('videos').select('*').order('criado_em', { ascending: false }),
+    sb.rpc('tp_metricas', { dias: dias })
+  ]).then(function (r) {
+    r.forEach(function (x) { if (x.error) throw x.error; });
+    CONTA = r[0].data; PLANOS = r[1].data || []; VIDEOS = r[2].data || []; MET = r[3].data || { videos: [] };
+  });
+}
+function perfil() { return (CONTA && CONTA.perfil) || {}; }
+function pago() { return perfil().assinatura === 'ativa'; }
+function emTeste() { return perfil().assinatura === 'teste' && CONTA.dias_teste > 0; }
+function bloqueado() { return !pago() && !emTeste(); }
+function admin() { return perfil().papel === 'admin'; }
+function metDe(v) { return (MET.videos || []).find(function (m) { return m.versao === v; }) || {}; }
+
+function abreApp() {
+  if (iniciou) return vai(); iniciou = true;
+  document.getElementById('raiz').innerHTML = '<div class="app"><aside>' +
+    '<a class="marca" href="#/videos"><img src="../marca/turboplay_simbolo.svg" alt="" width="42" height="42"><div><b>TurboPlay</b><small>VSL</small></div></a>' +
+    '<nav class="menu" id="menu">' +
+    '<a href="#/videos" data-r="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2v8l-4-2"/></svg>Meus vídeos</a>' +
+    '<a href="#/novo" data-r="novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Novo vídeo</a>' +
+    '<a href="#/premiacoes" data-r="premiacoes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3a3 3 0 01-3 4M7 6H4a3 3 0 003 4"/></svg>Premiações</a>' +
+    '<a href="#/planos" data-r="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Planos</a>' +
+    '<a href="#/conta" data-r="conta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Minha conta</a>' +
+    '<a href="#/admin" data-r="admin" id="mAdmin" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>Administrador</a>' +
+    '</nav><div class="rodape-lat" id="lat"></div></aside>' +
+    '<div class="conteudo"><div class="topo"><span class="chip" id="chip"></span><a class="premio" href="#/premiacoes"><img class="ic" id="pPlaca" alt=""><div class="tx"><b id="pPlays">0 plays válidos</b> · <span id="pMeta"></span><div class="bar"><i id="pBar" style="width:0"></i></div></div></a><div class="perfil" id="ini"></div></div>' +
+    '<main id="tela"><p class="vazio">Carregando seu painel…</p></main></div></div>';
+  addEventListener('hashchange', vai);
+  carrega().then(function () { topo(); vai(); parabens(); }).catch(function (e) { $('#tela').innerHTML = '<div class="cartao"><h3>Não deu para carregar</h3><p>' + esc(traduz(e.message)) + '</p><button class="btn" onclick="location.reload()">Tentar de novo</button></div>'; });
+}
+function topo() {
+  var p = perfil(), v = CONTA.plays_validos || 0;
+  $('#ini').textContent = (p.nome || p.email || '?').trim().charAt(0).toUpperCase();
+  $('#mAdmin').style.display = admin() ? '' : 'none';
+  var ch = $('#chip');
+  if (pago()) { ch.className = 'chip pago'; ch.textContent = 'PLANO ' + String(p.plano).toUpperCase(); }
+  else if (emTeste()) { ch.className = 'chip'; ch.textContent = 'TESTE · ' + CONTA.dias_teste + (CONTA.dias_teste == 1 ? ' DIA' : ' DIAS'); }
+  else { ch.className = 'chip'; ch.style.color = '#ffb3b3'; ch.textContent = 'SEM PLANO ATIVO'; }
+  var prox = NIVEIS.find(function (n) { return v < n.meta; }) || NIVEIS[NIVEIS.length - 1], ant = NIVEIS[NIVEIS.indexOf(prox) - 1], base = ant ? ant.meta : 0;
+  $('#pPlaca').src = placa(prox); $('#pPlays').textContent = mil(v) + ' plays válidos';
+  $('#pMeta').textContent = v >= 1000000 ? 'todas as placas conquistadas' : 'faltam ' + mil(prox.meta - v) + ' para ' + prox.n;
+  $('#pBar').style.width = Math.min(100, pct(v - base, prox.meta - base)) + '%';
+  $('#lat').innerHTML = esc(p.email || '') + '<br><a class="sair" style="cursor:pointer;color:var(--suave)" onclick="sair()">Sair da conta</a>';
+}
+function sair() { sb.auth.signOut().then(function () { location.hash = ''; location.reload(); }); }
+function faixa() {
+  var p = perfil(), pl = PLANOS.find(function (x) { return x.codigo === 'teste'; }) || { plays_mes: 2000 };
+  if (pago()) return '';
+  if (emTeste()) return '<div class="faixa"><div><b>Seu teste grátis termina em ' + CONTA.dias_teste + (CONTA.dias_teste == 1 ? ' dia' : ' dias') + '</b>' +
+    '<span>' + mil(CONTA.plays_mes) + ' de ' + mil(pl.plays_mes) + ' plays usados. No teste os plays não contam para a plaquinha.</span>' +
+    '<div class="medidor"><i style="width:' + Math.min(100, pct(CONTA.plays_mes, pl.plays_mes)) + '%"></i></div></div><a class="btn" href="#/planos">Assinar e contar para a placa</a></div>';
+  var t = { atrasada: 'Seu pagamento não passou', cancelada: 'Sua assinatura foi cancelada' }[p.assinatura] || 'Seu teste grátis acabou';
+  return '<div class="faixa fim"><div><b>' + t + '</b><span>Seus players estão pausados e as métricas não estão sendo contadas. Assine para voltar agora.</span></div><a class="btn" href="#/planos">Ver planos</a></div>';
+}
+function marca(r) { document.querySelectorAll('#menu a').forEach(function (a) { a.classList.toggle('on', a.dataset.r === r); }); }
+function vai() {
+  if (!CONTA) return;
+  var h = (location.hash || '#/videos').slice(2).split('/'), r = h[0] || 'videos';
+  marca(r === 'video' ? 'videos' : r); window.scrollTo(0, 0);
+  var f = { videos: telaVideos, novo: telaNovo, video: function () { telaVideo(h[1]); }, premiacoes: telaPremios, planos: telaPlanos, conta: telaConta, admin: telaAdmin }[r] || telaVideos;
+  f();
+}
+function abas() { return '<div class="abas" id="abas">' + [[1, 'Hoje'], [7, '7 dias'], [30, '30 dias'], [0, 'Tudo']].map(function (a) { return '<button data-d="' + a[0] + '"' + (dias == a[0] ? ' class="on"' : '') + '>' + a[1] + '</button>'; }).join('') + '</div>'; }
+function ligaAbas() { document.querySelectorAll('#abas button').forEach(function (b) { b.onclick = function () { dias = +b.dataset.d; sb.rpc('tp_metricas', { dias: dias }).then(function (r) { MET = r.data || { videos: [] }; vai(); }); }; }); }
+function kpi(rot, val, obs, forte) { return '<div class="kpi' + (forte ? ' forte' : '') + '"><small>' + rot + '</small><strong>' + val + '</strong><em>' + (obs || '&nbsp;') + '</em></div>'; }
+
+function telaVideos() {
+  var cards = VIDEOS.map(function (v, i) {
+    var m = metDe(v.versao);
+    return '<a class="video" href="#/video/' + encodeURIComponent(v.versao) + '" style="animation-delay:' + (i * .05) + 's"><div class="capa" style="background-image:url(\'' + esc(v.capa || '') + '\')">' +
+      '<span class="ao">' + (v.tipo === 'vsl' ? 'VSL' : v.tipo.toUpperCase()) + '</span>' + (v.duracao ? '<span class="dur">' + mmss(v.duracao) + '</span>' : '') + '</div>' +
+      '<div class="corpo"><b>' + esc(v.nome) + '</b><div class="of">' + esc(v.oferta || 'Sem oferta definida') + '</div>' +
+      '<div class="nums"><div><small>Visitas</small><strong>' + mil(m.visitas) + '</strong></div><div><small>Plays</small><strong>' + mil(m.deram_play) + '</strong></div><div><small>Clicaram</small><strong>' + mil(m.clicaram) + '</strong></div></div></div></a>';
+  }).join('');
+  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Meus vídeos</h1><p class="sub">Olá, ' + esc((perfil().nome || '').split(' ')[0]) + '. Aqui estão as suas VSLs e o que cada uma está fazendo.</p></div>' + abas() + '</div>' +
+    '<div class="videos">' + cards + '<a class="novo" href="#/novo"><div><div class="mais">+</div><b>Cadastrar vídeo</b><p style="margin:4px 0 0;font-size:13px">Receba o código pronto para colar na sua página.</p></div></a></div>';
+  ligaAbas();
+}
+
+function limiteVideos() { var pl = PLANOS.find(function (x) { return x.codigo === perfil().plano; }); return pl ? pl.limite_videos : 3; }
+function telaNovo() {
+  var lim = limiteVideos(), cheio = lim != null && VIDEOS.length >= lim;
+  if (cheio) { $('#tela').innerHTML = faixa() + '<div class="cartao" style="max-width:620px"><h3>Limite do plano</h3><p>Seu plano permite ' + lim + ' vídeos e você já tem ' + VIDEOS.length + '. No Pro os vídeos são ilimitados.</p><a class="btn" href="#/planos">Ver planos</a></div>'; return; }
+  $('#tela').innerHTML = faixa() + '<a class="volta" href="#/videos">← Meus vídeos</a><div class="cab"><div><h1>Novo vídeo</h1><p class="sub">Preencha e receba o código do player para colar na sua página.</p></div></div>' +
+    '<div class="cartao"><div class="aviso" id="av"></div><form id="fv" class="form-video">' +
+    '<div class="campo cheio"><label>O que você vai medir?</label><div class="tipos"><label><input type="radio" name="tipo" value="vsl" checked> VSL</label><label class="off" title="Em breve"><input type="radio" disabled> Quiz (em breve)</label><label class="off" title="Em breve"><input type="radio" disabled> Áudio (em breve)</label></div></div>' +
+    '<div class="campo"><label>Nome do vídeo</label><input name="nome" required placeholder="Ex.: VSL principal"></div>' +
+    '<div class="campo"><label>Oferta</label><input name="oferta" placeholder="Ex.: Curso de confeitaria"></div>' +
+    '<div class="campo cheio"><label>Link do vídeo</label><input name="src" id="src" type="url" required placeholder="https://.../video.mp4 ou .m3u8"><small>MP4 ou HLS (.m3u8). O envio direto do arquivo pelo painel chega em breve.</small><div class="previa" id="prev"><video muted playsinline id="pv"></video></div></div>' +
+    '<div class="campo"><label>Imagem de capa (link)</label><input name="capa" type="url" placeholder="https://.../capa.jpg"></div>' +
+    '<div class="campo"><label>Cor do player</label><input name="cor" type="color" value="#d6006d" style="height:44px;padding:4px"></div>' +
+    '<div class="campo"><label>Duração (segundos)</label><input name="duracao" id="dur" type="number" min="1" required><small>Preenche sozinho quando o vídeo carrega.</small></div>' +
+    '<div class="campo"><label>Segundo em que a oferta aparece</label><input name="botao" type="number" min="0" required placeholder="Ex.: 165"><small>Os elementos com class="tp-oculto" aparecem nesse segundo.</small></div>' +
+    '<div class="cheio"><button class="btn" type="submit">Salvar e gerar código</button></div></form></div>';
+  $('#src').onchange = function () { var u = this.value.trim(); if (!/\.mp4(\?|$)/i.test(u)) return; $('#prev').style.display = 'block'; var pv = $('#pv'); pv.src = u; pv.onloadedmetadata = function () { if (!$('#dur').value) $('#dur').value = Math.round(pv.duration); }; };
+  $('#fv').onsubmit = function (ev) {
+    ev.preventDefault(); var d = Object.fromEntries(new FormData(ev.target));
+    var versao = (d.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'video') + '-' + Math.random().toString(36).slice(2, 6);
+    sb.from('videos').insert({ nome: d.nome.trim(), oferta: d.oferta.trim() || null, tipo: 'vsl', src: d.src.trim(), capa: d.capa.trim() || null, cor: d.cor, duracao: +d.duracao, botao: +d.botao, versao: versao }).select().single().then(function (r) {
+      if (r.error) return aviso('#av', traduz(r.error.message));
+      VIDEOS.unshift(r.data); toast('Vídeo salvo'); location.hash = '#/video/' + encodeURIComponent(versao);
+    });
+  };
+}
+function codigo(v) {
+  return '<div id="tp-' + v.versao + '"></div>\n<script src="' + PLAYER_URL + '" data-versao="' + v.versao + '" async><\/script>';
+}
+function curvaSvg(c, dur) {
+  if (!c || !c.length) return '<p class="vazio">A curva aparece quando as primeiras pessoas assistirem.</p>';
+  var W = 1000, H = 260, L = 40, B = 26, T = 10, max = Math.max(dur || 0, c[c.length - 1][0], 5);
+  var pts = c.map(function (p) { return [L + p[0] / max * (W - L - 10), T + (1 - p[1] / 100) * (H - T - B)]; });
+  var linhas = [0, 25, 50, 75, 100].map(function (y) { var yy = T + (1 - y / 100) * (H - T - B); return '<line x1="' + L + '" x2="' + W + '" y1="' + yy + '" y2="' + yy + '" stroke="#252935"/><text x="4" y="' + (yy + 4) + '">' + y + '%</text>'; }).join('');
+  var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">' + linhas + '<path d="' + d + ' L' + pts[pts.length - 1][0] + ' ' + (H - B) + ' L' + L + ' ' + (H - B) + 'Z" fill="rgba(198,255,61,.12)"/><path d="' + d + '" fill="none" stroke="#c6ff3d" stroke-width="3"/>' +
+    '<text x="' + L + '" y="' + (H - 6) + '">0:00</text><text x="' + (W - 40) + '" y="' + (H - 6) + '">' + mmss(max) + '</text></svg>';
+}
+function telaVideo(versao) {
+  versao = decodeURIComponent(versao || ''); var v = VIDEOS.find(function (x) { return x.versao === versao; });
+  if (!v) { location.hash = '#/videos'; return; }
+  var m = metDe(versao);
+  $('#tela').innerHTML = faixa() + '<a class="volta" href="#/videos">← Meus vídeos</a><div class="cab"><div><h1>' + esc(v.nome) + '</h1><p class="sub">' + esc(v.oferta || '') + ' · oferta aparece em ' + mmss(v.botao) + '</p></div>' + abas() + '</div>' +
+    '<div class="kpis">' + kpi('Visitas', mil(m.visitas)) + kpi('Deram play', mil(m.deram_play), pct(m.deram_play, m.visitas) + '% das visitas') + kpi('Média assistida', mmss(m.media_assistida), 'de ' + mmss(v.duracao)) +
+    kpi('Viram a oferta', mil(m.viram_planos), pct(m.viram_planos, m.deram_play) + '% de quem deu play', true) + kpi('Clicaram', mil(m.clicaram), pct(m.clicaram, m.viram_planos) + '% de quem viu') + '</div>' +
+    '<div class="cartao" style="margin-bottom:16px"><h3>Retenção segundo a segundo</h3>' + curvaSvg(m.curva, v.duracao) + '</div>' +
+    '<div class="dois"><div class="cartao"><h3>Código para colar na página</h3><button class="btn sec copiar" id="cp">Copiar código</button><pre id="cod">' + esc(codigo(v)) + '</pre>' +
+    '<p class="dica">Cole onde o vídeo deve aparecer. No botão de compra, coloque <b>class="tp-oculto"</b> para ele surgir no segundo ' + v.botao + '.<br>Para assistir sem contar nas métricas, abra sua página uma vez com <b>?tpdono=1</b> no final do link.</p></div>' +
+    '<div class="cartao"><h3>Ajustes</h3><div class="aviso" id="av"></div><form id="fa"><div class="campo"><label>Segundo da oferta</label><input name="botao" type="number" min="0" value="' + (v.botao || 0) + '"></div>' +
+    '<div class="campo"><label>Cor do player</label><input name="cor" type="color" value="' + esc(v.cor || '#d6006d') + '" style="height:44px;padding:4px"></div>' +
+    '<button class="btn" type="submit">Salvar ajustes</button> <button class="btn sec" type="button" id="apaga">Apagar vídeo</button></form></div></div>';
+  ligaAbas();
+  $('#cp').onclick = function () { navigator.clipboard.writeText(codigo(v)).then(function () { toast('Código copiado'); }); };
+  $('#fa').onsubmit = function (ev) { ev.preventDefault(); var d = Object.fromEntries(new FormData(ev.target));
+    sb.from('videos').update({ botao: +d.botao, cor: d.cor }).eq('id', v.id).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); v.botao = +d.botao; v.cor = d.cor; toast('Ajustes salvos'); telaVideo(versao); }); };
+  $('#apaga').onclick = function () { var b = this; if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Clique de novo para apagar'; return; }
+    sb.from('videos').delete().eq('id', v.id).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); VIDEOS = VIDEOS.filter(function (x) { return x.id !== v.id; }); toast('Vídeo apagado'); location.hash = '#/videos'; }); };
+}
+
+function telaPremios() {
+  var v = CONTA.plays_validos || 0, conq = (CONTA.placas || []).map(function (p) { return p.marca; });
+  var proxI = NIVEIS.findIndex(function (n) { return v < n.meta; }); if (proxI < 0) proxI = NIVEIS.length;
+  var passos = NIVEIS.map(function (n, i) {
+    var ok = conq.indexOf(n.meta) >= 0 || v >= n.meta, prox = i === proxI, base = i ? NIVEIS[i - 1].meta : 0;
+    return '<div class="passo' + (ok ? ' ok' : prox ? ' prox' : '') + '" style="animation-delay:' + (i * .05) + 's"><span class="pino"></span><img src="' + placa(n) + '" alt="" style="width:56px;height:70px;object-fit:cover;border-radius:6px;' + (ok || prox ? '' : 'filter:grayscale(.9) brightness(.6)') + '">' +
+      '<div><div class="meta">' + mil(n.meta) + ' PLAYS · ' + n.metal.toUpperCase() + '</div><b>' + n.n + '</b><p>Placa ' + n.n + ' em quadro preto com medalhão em ' + n.metal.toLowerCase() + '.</p></div>' +
+      '<span class="est">' + (ok ? 'CONQUISTADA' : prox ? 'PRÓXIMA' : 'BLOQUEADA') + '</span>' +
+      (prox ? '<div class="barra"><i style="width:' + Math.min(100, pct(v - base, n.meta - base)) + '%"></i></div>' : '') + '</div>';
+  }).join('');
+  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Premiações</h1><p class="sub">Cada placa é enviada para a sua casa. Você tem <b style="color:var(--lar)">' + mil(v) + ' plays válidos</b>.</p></div></div>' +
+    '<div class="regras"><div class="regra"><b>Só plano pago</b>Plays do teste grátis não contam.</div><div class="regra"><b>Só tráfego de anúncio</b>Vale a visita que chega pelo link do anúncio (Meta, Google ou TikTok).</div>' +
+    '<div class="regra"><b>Play de verdade</b>Pelo menos 5 segundos assistidos com som.</div><div class="regra"><b>Sem repetição</b>Um play por aparelho, por vídeo, por dia. O dono da conta não conta.</div></div>' +
+    '<div class="trilha">' + passos + '</div>';
+}
+
+function telaPlanos() {
+  var p = perfil(), email = p.email || '';
+  var cards = PLANOS.filter(function (x) { return x.codigo !== 'teste'; }).map(function (x, i) {
+    var b = BENEF[x.codigo] || { itens: [], nao: [] }, atual = pago() && p.plano === x.codigo;
+    return '<div class="plano' + (x.codigo === 'pro' ? ' destaque' : '') + '" style="animation-delay:' + (i * .07) + 's">' + (x.codigo === 'pro' ? '<span class="tag">MAIS ESCOLHIDO</span>' : '') +
+      '<h3>' + esc(x.nome) + '</h3><div class="para">' + esc(b.para || '') + '</div>' +
+      '<div class="preco">R$ ' + Number(x.preco).toLocaleString('pt-BR') + '<small> /mês</small></div><div class="vt">Na concorrência: <s>R$ ' + b.vt + '/mês</s> · play extra R$ ' + String(x.play_extra).replace('.', ',') + '</div>' +
+      '<ul>' + b.itens.map(function (t) { return '<li>' + t + '</li>'; }).join('') + b.nao.map(function (t) { return '<li class="nao">' + t + '</li>'; }).join('') + '</ul>' +
+      (atual ? '<div class="atual">Seu plano atual</div>' : '<a class="btn' + (x.codigo === 'pro' ? '' : ' sec') + '" href="' + esc(x.checkout) + '" target="_blank" rel="noopener">Assinar o ' + esc(x.nome) + '</a>') + '</div>';
+  }).join('');
+  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Planos</h1><p class="sub">Mensal, sem fidelidade. Cancele quando quiser.</p></div></div>' +
+    '<div class="cartao" style="margin-bottom:18px;font-size:14px;color:var(--suave)"><b style="color:var(--texto)">Importante:</b> no pagamento use o e-mail <b style="color:var(--lar)">' + esc(email) + '</b>. É por ele que seu plano é liberado sozinho em poucos minutos.</div>' +
+    '<div class="planos">' + cards + '</div><div class="formas">Aceitamos: <span>Cartão de crédito</span><span>Pix</span><span>Dois cartões</span><span>Pix + cartão</span><span>Google Pay</span><span>Apple Pay</span></div>';
+}
+
+function telaConta() {
+  var p = perfil(), pl = PLANOS.find(function (x) { return x.codigo === p.plano; }) || {};
+  var st = { teste: emTeste() ? 'Teste grátis (' + CONTA.dias_teste + ' dias restantes)' : 'Teste encerrado', ativa: 'Ativa', atrasada: 'Pagamento pendente', cancelada: 'Cancelada' }[p.assinatura];
+  $('#tela').innerHTML = faixa() + '<div class="cab"><div><h1>Minha conta</h1></div></div><div class="dois"><div class="cartao"><h3>Dados</h3>' +
+    '<table><tr><td>Nome</td><td>' + esc(p.nome) + '</td></tr><tr><td>E-mail</td><td>' + esc(p.email) + '</td></tr><tr><td>Plano</td><td>' + esc(pl.nome || p.plano) + '</td></tr>' +
+    '<tr><td>Situação</td><td>' + st + '</td></tr>' + (p.pago_ate ? '<tr><td>Pago até</td><td>' + new Date(p.pago_ate).toLocaleDateString('pt-BR') + '</td></tr>' : '') +
+    '<tr><td>Plays neste mês</td><td>' + mil(CONTA.plays_mes) + ' de ' + mil(pl.plays_mes) + '</td></tr><tr><td>Plays válidos (placa)</td><td>' + mil(CONTA.plays_validos) + '</td></tr></table></div>' +
+    '<div class="cartao"><h3>Trocar senha</h3><div class="aviso" id="av"></div><form id="fs"><div class="campo"><label>Senha nova</label><input type="password" name="senha" minlength="6" required autocomplete="new-password"></div><button class="btn" type="submit">Salvar senha</button></form>' +
+    '<p class="dica" style="margin-top:20px">Para cancelar a assinatura, fale com o suporte ou cancele pelo e-mail de compra da Wiven.</p><button class="btn sec" onclick="sair()">Sair da conta</button></div></div>';
+  $('#fs').onsubmit = function (ev) { ev.preventDefault(); sb.auth.updateUser({ password: new FormData(ev.target).get('senha') }).then(function (r) { if (r.error) return aviso('#av', traduz(r.error.message)); aviso('#av', 'Senha trocada.', 'ok'); ev.target.reset(); }); };
+}
+
+function telaAdmin() {
+  if (!admin()) { location.hash = '#/videos'; return; }
+  sb.from('perfis').select('*').order('criado_em', { ascending: false }).then(function (r) {
+    var l = r.data || [], pagos = l.filter(function (x) { return x.assinatura === 'ativa'; }), mrr = pagos.reduce(function (s, x) { var pl = PLANOS.find(function (y) { return y.codigo === x.plano; }); return s + (pl ? +pl.preco : 0); }, 0);
+    $('#tela').innerHTML = '<div class="cab"><div><h1>Administrador</h1><p class="sub">Todas as contas do TurboPlay.</p></div></div><div class="kpis">' + kpi('Contas', mil(l.length)) +
+      kpi('Em teste', mil(l.filter(function (x) { return x.assinatura === 'teste'; }).length)) + kpi('Pagantes', mil(pagos.length), '', true) + kpi('Receita mensal', 'R$ ' + mil(mrr)) + '</div>' +
+      '<div class="cartao adm"><table><tr><th>Nome</th><th>E-mail</th><th>Plano</th><th>Situação</th><th>Teste até</th><th>Criada</th></tr>' +
+      l.map(function (x) { return '<tr><td>' + esc(x.nome) + '</td><td>' + esc(x.email) + '</td><td>' + esc(x.plano) + '</td><td>' + esc(x.assinatura) + '</td><td>' + new Date(x.teste_ate).toLocaleDateString('pt-BR') + '</td><td>' + new Date(x.criado_em).toLocaleDateString('pt-BR') + '</td></tr>'; }).join('') + '</table></div>';
+  });
+}
+
+/* ===== parabéns ao bater uma placa ===== */
+function parabens() {
+  var nova = (CONTA.placas || []).filter(function (p) { return !p.vista; }).sort(function (a, b) { return b.marca - a.marca; })[0];
+  if (!nova) return;
+  var n = NIVEIS.find(function (x) { return x.meta === nova.marca; }); if (!n) return;
+  var f = $('#festa'), nome = (perfil().nome || '').split(' ')[0];
+  f.innerHTML = '<div class="palco"><img src="' + placa(n, true) + '" alt="Placa ' + n.n + '"><h2>Parabéns, ' + esc(nome) + '!<br>Você é <em>' + n.n + '</em></h2>' +
+    '<p>Sua VSL passou de ' + mil(n.meta) + ' plays vindos de anúncio. A placa ' + n.metal.toLowerCase() + ' vai ser produzida e enviada para você. Nosso time entra em contato para pegar o endereço.</p>' +
+    '<button class="btn" id="okFesta">Quero minha placa!</button></div>';
+  var cores = ['#c6ff3d', '#e9ffb0', '#9b7bff', '#2fd08a', '#ffffff'];
+  for (var i = 0; i < 90; i++) { var c = document.createElement('i'); c.className = 'confete'; c.style.left = Math.random() * 100 + '%'; c.style.background = cores[i % cores.length]; c.style.animationDuration = (2.5 + Math.random() * 3) + 's'; c.style.animationDelay = (Math.random() * 1.5) + 's'; f.appendChild(c); }
+  f.classList.add('on');
+  $('#okFesta').onclick = function () { f.classList.remove('on'); sb.from('placas').update({ vista: true }).eq('marca', nova.marca).then(function () {}); nova.vista = true; };
+}
+
+/* ===== início ===== */
+if (/type=recovery/.test(location.hash)) recuperando = true;
+sb.auth.onAuthStateChange(function (ev, sess) {
+  if (ev === 'PASSWORD_RECOVERY' || (recuperando && sess)) { recuperando = true; telaEntrada('nova'); return; }
+  if (sess) { if (!iniciou) setTimeout(abreApp, 0); }
+  else if (ev === 'INITIAL_SESSION' || ev === 'SIGNED_OUT') { iniciou = false; telaEntrada(/^#\/criar/.test(location.hash) ? 'criar' : 'entrar'); }
+});
+
+</script></body></html>
